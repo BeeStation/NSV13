@@ -106,7 +106,7 @@ if grep -n -P '^/*var/' code/**/*.dm; then
     echo -e "${RED}ERROR: Unmanaged global var use detected in code, please use the helpers.${NC}"
     st=1
 fi;
-if grep "href[\s='\"\\\\]*\?" code/**/*.dm; then
+if grep -n -P "href\s*=\s*[\047\042][\\\n]*\?" code/**/*.dm; then
 	echo
 	echo -e "${RED}ERROR: BYOND requires internal href links to begin with \"byond://\".${NC}"
 	st=1
