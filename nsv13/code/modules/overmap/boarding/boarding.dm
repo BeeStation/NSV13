@@ -3,7 +3,7 @@
 /** Attempts to spawn knpc or player boarders for this ship.
  * Arguments:
  * * amount: Number of boarders to spawn. Will be automatically choosen, based on SSovermap mode difficulty if argument not passed in.
- * * faction_selection: Faction the boarders belong to. Valid values are currently "syndicate", "pirate", "greytide", "nanotrasen"
+ * * faction_selection: Faction the boarders belong to. Valid values are currently "syndicate", "pirate", "greytide", "nanotrasen", "solgov"
  * * min_players: Number of active players below which boarders won't spawn.
  * * min_players_for_ghosts: Number of active players below which gosts won't be offered to become boarders.
  * Returns:
@@ -94,7 +94,7 @@
 		if("catgirl")
 			knpc_types = list(/mob/living/carbon/human/species/felinid/npc, /mob/living/carbon/human/ai_boarder/assistant/felinid)
 		if("solgov")
-			knpc_types = list(/mob/living/carbon/human/ai_boarder/solgov)
+			knpc_types = list(/mob/living/carbon/human/ai_boarder/solgov/armored)
 		else
 			message_admins("KNPC spawn failed. No knpcs configured for faction name \"[faction_selection]\".")
 			throw EXCEPTION("No knpcs configured for faction name \"[faction_selection]\"")
@@ -112,7 +112,7 @@
 	switch(faction_selection)
 		if("syndicate")
 			relay('nsv13/sound/effects/ship/boarding_pod.ogg', "<span class='userdanger'>You can hear several tethers attaching to the ship.</span>")
-		else if("solgov")
+		if("solgov")
 			relay('nsv13/sound/effects/ship/teleboard.ogg', pick("<span class='userdanger'>You can hear a whine from the ECM suite ass the teleport disruptor goes into overdrive, and then overloads.</span>","<span class='userdanger'>You can hear a whine from the ECM suite ass the teleport disruptor goes into overdrive, and then overloads.</span>", "<span class='userdanger'>You can hear a loud screeching, and on a nearby viewscreen, you see ominious errors as teleport alerts start to go off</span>"))
 		else //No other special cases exist but this is a switch anyways to support them in the future (pirates have no tell)
 

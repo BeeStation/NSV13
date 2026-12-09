@@ -160,7 +160,8 @@
 	AddComponent(/datum/component/overmap_shields, mass*600, mass*600, mass*15)
 
 /obj/structure/overmap/solgov/ai/vnc/ai/boarding_frigate //boarder testbed
-	ai_flags =  AI_FLAG_BOARDER | AI_FLAG_ELITE |
+	ai_flags =  AI_FLAG_BOARDER | AI_FLAG_ELITE
+	ai_can_launch_fighters = FALSE
 	speed_limit = 4 //So we have at least a chance of getting within boarding range.
 	possible_interior_maps = list(/datum/map_template/boarding/boarding_frigate)
 
@@ -206,3 +207,6 @@
 
 /obj/structure/overmap/nanotrasen/solgov/ai/apply_weapons()
 	apply_medium_ai_weapons()
+
+/obj/structure/overmap/nanotrasen/solgov/vnc/ai/boarding_frigate/apply_weapons()
+	AddComponent(/datum/component/overmap_shields, mass*600, mass*600, mass*15)
