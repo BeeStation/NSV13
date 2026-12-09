@@ -864,7 +864,7 @@
 	var/max_charges = 5
 	var/recharge_delay = 20 SECONDS
 	var/recharge_rate = 1 SECONDS
-	var/shield_icon = "shield-shiny"
+	var/shield_icon = "shield-body"
 
 /obj/item/clothing/belt/shielded/ComponentInitialize()
 	. = ..()

@@ -94,7 +94,7 @@
 		if("catgirl")
 			knpc_types = list(/mob/living/carbon/human/species/felinid/npc, /mob/living/carbon/human/ai_boarder/assistant/felinid)
 		if("solgov")
-			knpc_types = list(/mob/living/carbon/human/ai_boarder/solgov/armored)
+			knpc_types = list(/mob/living/carbon/human/ai_boarder/solgov/armored, /mob/living/carbon/human/ai_boarder/solgov/armored/officer)
 		else
 			message_admins("KNPC spawn failed. No knpcs configured for faction name \"[faction_selection]\".")
 			throw EXCEPTION("No knpcs configured for faction name \"[faction_selection]\"")
