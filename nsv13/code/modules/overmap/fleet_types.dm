@@ -378,3 +378,4 @@
 		play_soundtrack_music(pick(audio_cues) , volume = 100)
 	hunted_ship = OM
 	goal_system = null
+	OM.faction = "syndicate"

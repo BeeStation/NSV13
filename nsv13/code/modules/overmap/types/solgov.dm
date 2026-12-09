@@ -162,6 +162,7 @@
 /obj/structure/overmap/solgov/ai/vnc/ai/boarding_frigate //boarder testbed
 	ai_flags =  AI_FLAG_BOARDER | AI_FLAG_ELITE
 	ai_can_launch_fighters = FALSE
+	ai_fighter_type = list()
 	speed_limit = 4 //So we have at least a chance of getting within boarding range.
 	possible_interior_maps = list(/datum/map_template/boarding/boarding_frigate)
 

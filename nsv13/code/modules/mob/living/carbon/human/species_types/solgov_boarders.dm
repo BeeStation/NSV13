@@ -1,6 +1,6 @@
 /mob/living/carbon/human/ai_boarder/solgov/armored
 	outfit = /datum/outfit/solgov/knpc
-	faction = list("Solgov", "nanotrasenprivate")
+	faction = list("solgovprivate", "nanotrasenprivate")
 	taunts = list(
 		"How dare you, traitors.",
 		"Not one step further.",
