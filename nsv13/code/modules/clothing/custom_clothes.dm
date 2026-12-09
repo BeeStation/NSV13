@@ -845,3 +845,50 @@
 	icon = 'nsv13/icons/mob/accessories.dmi'
 	icon_state = "maidapronsynd"
 	item_state = "maidapronsynd"
+
+/obj/item/clothing/belt/shielded
+	name = "Solgov Personal Shield belt"
+	desc = "An occult and illegal high tech belt that provides the wearer with a personal shield. Will rapidly recharge when not under fire."
+	icon = 'icons/obj/clothing/belts.dmi'
+	icon_state = "utilitybelt"
+	resistance_flags = FIRE_PROOF
+	item_state = "utility"
+	worn_icon_state = "utility"
+	lefthand_file = 'icons/mob/inhands/equipment/belt_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/equipment/belt_righthand.dmi'
+	slot_flags = ITEM_SLOT_BELT
+	attack_verb = list("whipped", "lashed", "disciplined")
+	max_integrity = 300
+	var/obj/item/stock_parts/cell/cell = null
+
+/*/obj/item/storage/belt/suicide_act(mob/living/carbon/user)
+	user.visible_message("<span class='suicide'>[user] begins reajusting the shield projector to protect their heart from their body with \the [src]! It looks like [user.p_theyre()] trying to commit suicide!</span>")
+	user.
+			var/mob/living/carbon/C = host_mob
+		var/obj/item/organ/heart/heart = C.getorganslot(ORGAN_SLOT_HEART)
+	return
+*/
+/obj/item/clothing/belt/shielded/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/shielded, max_charges = 5, recharge_start_delay = 20 SECONDS, shield_icon = "shield-flash", shield_inhand = TRUE)
+	if(!cell)
+		cell = new /obj/item/stock_parts/cell/high(src)
+
+/obj/item/clothing/belt/shielded/attackby(obj/item/item, mob/user, params)
+	if(istype(item, /obj/item/stock_parts/cell))
+		if(cell)
+			balloon_alert(user, "[src] already has a cell.")
+		else
+			if(!user.transferItemToLoc(item, src))
+				return
+			cell = item
+			balloon_alert(user, "You insert the power cell.")
+
+	else if(item.tool_behaviour == TOOL_SCREWDRIVER)
+		if(cell)
+			cell.update_icon()
+			cell.forceMove(get_turf(src))
+			cell = null
+			balloon_alert(user, "You remove the power cell.")
+	else
+		return ..()

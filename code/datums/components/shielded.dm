@@ -71,6 +71,18 @@
 	if(!COOLDOWN_FINISHED(src, charge_add_cd))
 		return
 
+	if(istype(parent, /obj/item/clothing/belt/shielded))		//NSV13 addition start - adds a new powered personal shield belt that requires a cell to work
+		var/obj/item/clothing/belt/shielded/item_parent = parent
+		if(item_parent.cell & item_parent.cell >2000)
+			item_parent.cell.charge -= 2000
+			recharge()
+			return
+		else
+			return
+	recharge()
+
+
+/datum/component/shielded/proc/recharge()		//NSV13 addition end
 	var/obj/item/item_parent = parent
 	COOLDOWN_START(src, charge_add_cd, charge_increment_delay)
 	current_charges++

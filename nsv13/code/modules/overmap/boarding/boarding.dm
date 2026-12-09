@@ -9,7 +9,7 @@
  * Returns:
  * * TRUE when boarders were spawned, FALSE if aborted regularly, otherwise throws an exception
 */
-/obj/structure/overmap/proc/spawn_boarders(amount, faction_selection="syndicate", min_players = 1, min_players_for_ghosts = 20)
+/obj/structure/overmap/proc/spawn_boarders(amount, faction_selection="syndicate", min_players = 0, min_players_for_ghosts = 20)
 	if(SSovermap_mode.override_ghost_boarders)
 		message_admins("Failed to spawn boarders for [name] due to admin boarding override.")
 		return FALSE //Allows the admins to disable boarders for event rounds

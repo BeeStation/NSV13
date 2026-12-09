@@ -360,12 +360,12 @@
 /datum/fleet/solgov/boardingtest
 	name = "\improper Solgov boarding fleet"
 	fighter_types = list()
-	destroyer_types = list(/obj/structure/overmap/nanotrasen/solgov/vnc/ai/boarding_frigate)
+	destroyer_types = list(/obj/structure/overmap/nanotrasen/solgov/ai/boarding_frigate)
 	battleship_types = list()
 	supply_types = list()
 	alignment = "solgov"
 	hide_movements = TRUE //They're "friendly" alright....
-	taunts = list("You are encroaching on our airspace, prepare to be boarded", "You have entered SolGov secure airspace. Prepare to be boarded", "You are in violation of the SolGov non-aggression agreement. Leave this airspace immediately.")
+	taunts = list("You are encroaching on our airspace, prepare to be boarded", "You have entered SolGov secure airspace. Prepare to be boarded", "You are in violation of the SolGov regulations. Scuttle your ship and face your fate.")
 	size = FLEET_DIFFICULTY_DEATH
 	var/obj/structure/overmap/hunted_ship
 	audio_cues = list(/datum/soundtrack_song/bee/mind_crawler)

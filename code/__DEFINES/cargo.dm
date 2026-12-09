@@ -67,6 +67,6 @@ GLOBAL_LIST_INIT(podstyles, list(\
 	list(POD_SHAPE_OTHER, "gondola",     FALSE, FALSE, FALSE,   RUBBLE_NONE,     "gondola",     "The silent walker. This one seems to be part of a delivery agency."),\
 	list(POD_SHAPE_OTHER, FALSE,         FALSE,    FALSE,            FALSE,   RUBBLE_NONE,         FALSE,      FALSE,      "rl_click", "give_po"),\
 	list(POD_SHAPE_NORML, "ratpod",		 TRUE, "pirate", "yellow",		RUBBLE_NORMAL, "tortugan boarding pod",			"A remote mining charge drill. This one has been refitted for boarding use by the pirates of Tortuga."),\
-	list(POD_SHAPE_NORML, "transportin",		 TRUE, FALSE, FALSE,		RUBBLE_NONE, "transport beam",			"A high energy focus from a solgov teleport array, functionally unstoppable as far as you are concerned.")\
+	list(POD_SHAPE_OTHER, "transportin",		 TRUE, FALSE, "blue",		RUBBLE_NONE, "transport beam",			"A high energy focus from a solgov teleport array, functionally unstoppable as far as you are concerned.")\
 ))
 
