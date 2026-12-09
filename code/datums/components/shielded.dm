@@ -73,8 +73,7 @@
 
 	if(istype(parent, /obj/item/clothing/belt/shielded))		//NSV13 addition start - adds a new powered personal shield belt that requires a cell to work
 		var/obj/item/clothing/belt/shielded/item_parent = parent
-		if(item_parent.cell & item_parent.cell >2000)
-			item_parent.cell.charge -= 2000
+		if(item_parent.cell && item_parent.cell.use(2000))
 			recharge()
 			return
 		else

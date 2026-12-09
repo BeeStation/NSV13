@@ -850,7 +850,7 @@
 	name = "Solgov Personal Shield belt"
 	desc = "An occult and illegal high tech belt that provides the wearer with a personal shield. Will rapidly recharge when not under fire."
 	icon = 'icons/obj/clothing/belts.dmi'
-	icon_state = "utilitybelt"
+	icon_state = "bustinbelt"
 	resistance_flags = FIRE_PROOF
 	item_state = "utility"
 	worn_icon_state = "utility"
@@ -859,18 +859,16 @@
 	slot_flags = ITEM_SLOT_BELT
 	attack_verb = list("whipped", "lashed", "disciplined")
 	max_integrity = 300
+//	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	var/obj/item/stock_parts/cell/cell = null
+	var/max_charges = 5
+	var/recharge_delay = 20 SECONDS
+	var/recharge_rate = 1 SECONDS
+	var/shield_icon = "shield-shiny"
 
-/*/obj/item/storage/belt/suicide_act(mob/living/carbon/user)
-	user.visible_message("<span class='suicide'>[user] begins reajusting the shield projector to protect their heart from their body with \the [src]! It looks like [user.p_theyre()] trying to commit suicide!</span>")
-	user.
-			var/mob/living/carbon/C = host_mob
-		var/obj/item/organ/heart/heart = C.getorganslot(ORGAN_SLOT_HEART)
-	return
-*/
 /obj/item/clothing/belt/shielded/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/shielded, max_charges = 5, recharge_start_delay = 20 SECONDS, shield_icon = "shield-flash", shield_inhand = TRUE)
+	AddComponent(/datum/component/shielded, max_charges = max_charges, recharge_start_delay = recharge_delay, charge_increment_delay = recharge_rate, shield_icon = shield_icon, shield_inhand = TRUE)
 	if(!cell)
 		cell = new /obj/item/stock_parts/cell/high(src)
 
