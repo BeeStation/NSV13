@@ -355,3 +355,26 @@
 			// Anger
 			hunted_ship = source
 			goal_system = null
+
+
+/datum/fleet/solgov/boardingtest
+	name = "\improper Solgov boarding fleet"
+	fighter_types = list()
+	destroyer_types = list(/obj/structure/overmap/nanotrasen/solgov/vnc/ai/boarding_frigate)
+	battleship_types = list()
+	supply_types = list()
+	alignment = "solgov"
+	hide_movements = TRUE //They're "friendly" alright....
+	taunts = list("You are encroaching on our airspace, prepare to be boarded", "You have entered SolGov secure airspace. Prepare to be boarded", "You are in violation of the SolGov non-aggression agreement. Leave this airspace immediately.")
+	size = FLEET_DIFFICULTY_DEATH
+	var/obj/structure/overmap/hunted_ship
+	audio_cues = list(/datum/soundtrack_song/bee/mind_crawler)
+
+
+/datum/fleet/solgov/boardingtest/encounter(obj/structure/overmap/OM)
+	// Same as parent but detects if the player ship is hostile and uses different taunts
+	OM.hail("...... Die.", name)
+	if(audio_cues?.len)
+		play_soundtrack_music(pick(audio_cues) , volume = 100)
+	hunted_ship = OM
+	goal_system = null

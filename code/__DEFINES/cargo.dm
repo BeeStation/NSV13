@@ -13,6 +13,7 @@
 #define STYLE_GONDOLA 13
 #define STYLE_SEETHROUGH 14
 #define STYLE_PIRATE 15 //NSV13 - added pirate drop pod
+#define STYLE_TRANSPORTER 16 //NSV13 - added solgov teleports#define STYLE_PIRATE 15 //NSV13 - added pirate drop pod
 
 #define MAX_EMAG_ROCKETS 8
 #define BEACON_COST 500
@@ -66,5 +67,6 @@ GLOBAL_LIST_INIT(podstyles, list(\
 	list(POD_SHAPE_OTHER, "gondola",     FALSE, FALSE, FALSE,   RUBBLE_NONE,     "gondola",     "The silent walker. This one seems to be part of a delivery agency."),\
 	list(POD_SHAPE_OTHER, FALSE,         FALSE,    FALSE,            FALSE,   RUBBLE_NONE,         FALSE,      FALSE,      "rl_click", "give_po"),\
 	list(POD_SHAPE_NORML, "ratpod",		 TRUE, "pirate", "yellow",		RUBBLE_NORMAL, "tortugan boarding pod",			"A remote mining charge drill. This one has been refitted for boarding use by the pirates of Tortuga.")\
+	list(POD_SHAPE_NORML, "transportin",		 TRUE, FALSE, FALSE,		RUBBLE_NONE, "transport beam",			"A high energy focus from a solgov teleport array, functionally unstoppable as far as you are concerned.")\
 ))
 

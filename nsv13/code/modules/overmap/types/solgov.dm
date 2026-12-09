@@ -123,7 +123,7 @@
 
 /obj/structure/overmap/nanotrasen/solgov/vnc/ai
 	ai_controlled = TRUE
-	ai_flags = AI_FLAG_DESTROYER
+	ai_flags = AI_FLAG_DESTROYER | AI_FLAG_ANTI_FIGHTER //woah I didn't know this flag existed
 	ai_can_launch_fighters = TRUE //AI variable. Allows your ai ships to spawn fighter craft
 	ai_fighter_type = list(/obj/structure/overmap/nanotrasen/solgov/ai/fighter)
 	shots_left = 10000 //Issa laser.
@@ -158,6 +158,11 @@
 	osw.burst_size = 3
 	//The bigger the ship, the tankier the shields....
 	AddComponent(/datum/component/overmap_shields, mass*600, mass*600, mass*15)
+
+/obj/structure/overmap/solgov/ai/vnc/ai/boarding_frigate //boarder testbed
+	ai_flags =  AI_FLAG_BOARDER | AI_FLAG_ELITE |
+	speed_limit = 4 //So we have at least a chance of getting within boarding range.
+	possible_interior_maps = list(/datum/map_template/boarding/boarding_frigate)
 
 /obj/structure/overmap/nanotrasen/solgov/proc/apply_medium_ai_weapons()
 	new /datum/overmap_ship_weapon/burst_phaser(src, FALSE)
