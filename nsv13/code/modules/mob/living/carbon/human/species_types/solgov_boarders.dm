@@ -1,6 +1,6 @@
 /mob/living/carbon/human/ai_boarder/solgov/armored
 	outfit = /datum/outfit/solgov/knpc
-	faction = list("solgovprivate", "nanotrasenprivate")
+	faction = list("solgovprivate")
 	taunts = list(
 		"How dare you, traitors.",
 		"Not one step further.",
@@ -16,7 +16,7 @@
 
 /mob/living/carbon/human/ai_boarder/solgov/officer
 	outfit = /datum/outfit/solgov/knpc/officer
-	faction = list("solgovprivate", "nanotrasenprivate")
+	faction = list("solgovprivate")
 	taunts = list(
 		"Who- STOP THEM!.",
 		"You've gone too far.",
@@ -49,7 +49,7 @@
 	head = /obj/item/clothing/head/beret/durathread
 	ears = /obj/item/radio/headset/headset_bridge
 	id = /obj/item/card/id/job/bridge_staff
-	suit_store =
+	suit_store = /obj/item/gun/energy/e_gun/mini
 
 /datum/outfit/solgov/knpc/officer/armor
 	name = "Solgov officer(armored) - Laser gun (KNPC)"
