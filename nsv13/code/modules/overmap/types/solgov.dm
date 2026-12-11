@@ -86,6 +86,12 @@
 	missiles = 10
 	torpedo_type = /obj/item/projectile/guided_munition/torpedo/ai
 	missile_type = /obj/item/projectile/guided_munition/missile/ai
+	possible_interior_maps = list(/datum/map_template/solgov)
+
+
+/datum/map_template/boarding/solgov
+    name = "Deck 2, Solgov Patrol Ship (interior)"
+    mappath = "_maps/templates/boarding/solgov/destroyer.dmm"
 
 // Solgov Kadesh? Solgov Kadesh.
 /obj/structure/overmap/nanotrasen/solgov/ai/interdictor
@@ -95,7 +101,7 @@
 	icon_state = "cruiser"
 	obj_integrity = 1200
 	max_integrity = 1200
-	ai_flags = AI_FLAG_BATTLESHIP | AI_FLAG_DESTROYER | AI_FLAG_ELITE
+	ai_flags = AI_FLAG_BATTLESHIP | AI_FLAG_DESTROYER | AI_FLAG_ELITE | AI_FLAG_BOARDER
 	max_tracking_range = 70
 	combat_dice_type = /datum/combat_dice/cruiser
 
@@ -109,7 +115,7 @@
 
 /obj/structure/overmap/nanotrasen/solgov/aetherwhisp/ai
 	ai_controlled = TRUE
-	ai_flags = AI_FLAG_DESTROYER
+	ai_flags = AI_FLAG_DESTROYER | AI_FLAG_BOARDER
 	combat_dice_type = /datum/combat_dice/destroyer
 
 /obj/structure/overmap/nanotrasen/solgov/carrier/ai

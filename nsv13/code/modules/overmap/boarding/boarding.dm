@@ -113,7 +113,7 @@
 		if("syndicate")
 			relay('nsv13/sound/effects/ship/boarding_pod.ogg', "<span class='userdanger'>You can hear several tethers attaching to the ship.</span>")
 		if("solgov")
-			relay('nsv13/sound/effects/ship/teleboard.ogg', pick("<span class='userdanger'>You can hear a whine from the ECM suite ass the teleport disruptor goes into overdrive, and then overloads.</span>","<span class='userdanger'>You can hear a whine from the ECM suite ass the teleport disruptor goes into overdrive, and then overloads.</span>", "<span class='userdanger'>You can hear a loud screeching, and on a nearby viewscreen, you see ominious errors as teleport alerts start to go off</span>"))
+			relay('nsv13/sound/effects/ship/teleboard.ogg', pick("<span class='userdanger'>You can hear a whine from the ECM suite as the teleport disruptor goes into overdrive, and then overloads.</span>","<span class='userdanger'>You can hear a whine from the ECM suite as the teleport disruptor goes into overdrive, and then overloads.</span>", "<span class='userdanger'>You can hear a loud screeching, and on a nearby viewscreen, you see ominious errors as teleport alerts start to go off</span>"))
 		else //No other special cases exist but this is a switch anyways to support them in the future (pirates have no tell)
 
 	var/obj/structure/closet/supplypod/toLaunch

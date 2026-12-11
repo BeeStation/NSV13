@@ -114,19 +114,18 @@
 	name = "solgov tech loot"
 	lootcount = 1
 	loot = list(
-		/obj/item/circuitboard/machine/burst_phaser = 2,
+		/obj/item/circuitboard/machine/burst_phaser = 4,
 		/obj/item/circuitboard/machine/phase_cannon = 1,
 		/obj/item/circuitboard/machine/laser_ams = 2,
 		/obj/effect/spawner/bundle/laserpdc = 2,
-		/obj/item/clothing/belt/shielded = 2,
+		/obj/item/clothing/belt/shielded = 4,
 		/obj/item/disk/design_disk/overmap_shields = 0.5,
-		/obj/item/gun/energy/minigun = 1,
+		/obj/item/gun/energy/minigun = 1.5,
 		/obj/item/fighter_component/armour_plating/tier6 = 1,
 		/obj/item/fighter_component/primary/laser = 1,
-		/obj/item/gun/energy/e_gun/nuclear = 3,
-		/obj/item/gun/energy/e_gun/mini/heads = 3,
-		/obj/item/gun/energy/pulse/pistol = 1,
-		/obj/item/gun/energy/e_gun/stun = 3
+		/obj/item/gun/energy/e_gun/nuclear = 5,
+		/obj/item/gun/energy/e_gun/mini/heads = 5,
+		/obj/item/gun/energy/e_gun/stun = 6
 		)
 
 
