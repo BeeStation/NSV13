@@ -181,6 +181,7 @@ Set up relationships.
 	name = "\proper Goverment of Sol"
 	desc = "Solgov is the ruling body of Sol, it's territories, and while not legally, the federation itself."
 	preset_allies = list(FACTION_ID_NT, FACTION_ID_UNATHI)
-	fleet_types = list()
-	elite_fleet_types = list()
+	fleet_types = list(/datum/fleet/solgov)
+	elite_fleet_types = list(/datum/fleet/solgov/interdiction)
 	id = FACTION_ID_SOLGOV
+	fleet_spawn_rate = 900 MINUTES
