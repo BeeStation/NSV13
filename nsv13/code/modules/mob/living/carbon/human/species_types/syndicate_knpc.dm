@@ -33,3 +33,4 @@
 /mob/living/carbon/human/ai_boarder/syndicate/shotgun
 	outfit = /datum/outfit/syndicate/knpc_shotgun
 	knpc_traits = KNPC_IS_MARTIAL_ARTIST | KNPC_IS_DODGER | KNPC_IS_MERCIFUL | KNPC_IS_AREA_SPECIFIC
+

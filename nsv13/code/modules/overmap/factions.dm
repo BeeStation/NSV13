@@ -175,3 +175,12 @@ Set up relationships.
 	preset_enemies = list(FACTION_ID_NT)
 	fleet_types = list(/datum/fleet/pirate/scout = 1, /datum/fleet/pirate/raiding = 1)
 	id = FACTION_ID_PIRATES
+
+
+/datum/faction/nanotrasen/solgov
+	name = "\proper Goverment of Sol"
+	desc = "Solgov is the ruling body of Sol, it's territories, and while not legally, the federation itself."
+	preset_allies = list(FACTION_ID_NT, FACTION_ID_UNATHI)
+	fleet_types = list()
+	elite_fleet_types = list()
+	id = FACTION_ID_SOLGOV

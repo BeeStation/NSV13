@@ -3,13 +3,13 @@
 /** Attempts to spawn knpc or player boarders for this ship.
  * Arguments:
  * * amount: Number of boarders to spawn. Will be automatically choosen, based on SSovermap mode difficulty if argument not passed in.
- * * faction_selection: Faction the boarders belong to. Valid values are currently "syndicate", "pirate", "greytide", "nanotrasen"
+ * * faction_selection: Faction the boarders belong to. Valid values are currently "syndicate", "pirate", "greytide", "nanotrasen", "solgov"
  * * min_players: Number of active players below which boarders won't spawn.
  * * min_players_for_ghosts: Number of active players below which gosts won't be offered to become boarders.
  * Returns:
  * * TRUE when boarders were spawned, FALSE if aborted regularly, otherwise throws an exception
 */
-/obj/structure/overmap/proc/spawn_boarders(amount, faction_selection="syndicate", min_players = 5, min_players_for_ghosts = 20)
+/obj/structure/overmap/proc/spawn_boarders(amount, faction_selection="syndicate", min_players = 0, min_players_for_ghosts = 20)
 	if(SSovermap_mode.override_ghost_boarders)
 		message_admins("Failed to spawn boarders for [name] due to admin boarding override.")
 		return FALSE //Allows the admins to disable boarders for event rounds
@@ -93,6 +93,8 @@
 			knpc_types = list(/mob/living/carbon/human/ai_boarder/boarding_droid,)
 		if("catgirl")
 			knpc_types = list(/mob/living/carbon/human/species/felinid/npc, /mob/living/carbon/human/ai_boarder/assistant/felinid)
+		if("solgov")
+			knpc_types = list(/mob/living/carbon/human/ai_boarder/solgov/armored, /mob/living/carbon/human/ai_boarder/solgov/officer/armored)
 		else
 			message_admins("KNPC spawn failed. No knpcs configured for faction name \"[faction_selection]\".")
 			throw EXCEPTION("No knpcs configured for faction name \"[faction_selection]\"")
@@ -110,11 +112,15 @@
 	switch(faction_selection)
 		if("syndicate")
 			relay('nsv13/sound/effects/ship/boarding_pod.ogg', "<span class='userdanger'>You can hear several tethers attaching to the ship.</span>")
+		if("solgov")
+			relay('nsv13/sound/effects/ship/teleboard.ogg', pick("<span class='userdanger'>You can hear a whine from the ECM suite as the teleport disruptor goes into overdrive, and then overloads.</span>","<span class='userdanger'>You can hear a whine from the ECM suite as the teleport disruptor goes into overdrive, and then overloads.</span>", "<span class='userdanger'>You can hear a loud screeching, and on a nearby viewscreen, you see ominious errors as teleport alerts start to go off</span>"))
 		else //No other special cases exist but this is a switch anyways to support them in the future (pirates have no tell)
 
 	var/obj/structure/closet/supplypod/toLaunch
 	if(faction_selection == "pirate")
 		toLaunch = new /obj/structure/closet/supplypod/pirate_odst() //since the only actually custom pod is the pirate one
+	else if(faction_selection == "solgov")
+		toLaunch = new /obj/structure/closet/supplypod/solgov() //solgov gets transporters
 	else
 		toLaunch = new /obj/structure/closet/supplypod/syndicate_odst()
 	var/shippingLane	=	GLOB.areas_by_type[/area/centcom/supplypod/supplypod_temp_holding]

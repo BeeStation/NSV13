@@ -80,11 +80,19 @@
 	ai_controlled = TRUE
 	ai_flags = AI_FLAG_DESTROYER
 	combat_dice_type = /datum/combat_dice/destroyer
+	faction = "solgov"
 	shots_left = 10000 //Issa laser.
+	supply_pod_type = /obj/structure/closet/supplypod/solgov
 	torpedoes = 10
 	missiles = 10
 	torpedo_type = /obj/item/projectile/guided_munition/torpedo/ai
 	missile_type = /obj/item/projectile/guided_munition/missile/ai
+	possible_interior_maps = list(/datum/map_template/boarding/solgov)
+
+
+/datum/map_template/boarding/solgov
+    name = "Deck 2, Solgov Patrol Ship (interior)"
+    mappath = "_maps/templates/boarding/solgov/destroyer.dmm"
 
 // Solgov Kadesh? Solgov Kadesh.
 /obj/structure/overmap/nanotrasen/solgov/ai/interdictor
@@ -94,7 +102,7 @@
 	icon_state = "cruiser"
 	obj_integrity = 1200
 	max_integrity = 1200
-	ai_flags = AI_FLAG_BATTLESHIP | AI_FLAG_DESTROYER | AI_FLAG_ELITE
+	ai_flags = AI_FLAG_BATTLESHIP | AI_FLAG_DESTROYER | AI_FLAG_ELITE | AI_FLAG_BOARDER
 	max_tracking_range = 70
 	combat_dice_type = /datum/combat_dice/cruiser
 
@@ -108,7 +116,7 @@
 
 /obj/structure/overmap/nanotrasen/solgov/aetherwhisp/ai
 	ai_controlled = TRUE
-	ai_flags = AI_FLAG_DESTROYER
+	ai_flags = AI_FLAG_DESTROYER | AI_FLAG_BOARDER
 	combat_dice_type = /datum/combat_dice/destroyer
 
 /obj/structure/overmap/nanotrasen/solgov/carrier/ai
@@ -123,7 +131,7 @@
 
 /obj/structure/overmap/nanotrasen/solgov/vnc/ai
 	ai_controlled = TRUE
-	ai_flags = AI_FLAG_DESTROYER
+	ai_flags = AI_FLAG_DESTROYER | AI_FLAG_ANTI_FIGHTER //woah I didn't know this flag existed
 	ai_can_launch_fighters = TRUE //AI variable. Allows your ai ships to spawn fighter craft
 	ai_fighter_type = list(/obj/structure/overmap/nanotrasen/solgov/ai/fighter)
 	shots_left = 10000 //Issa laser.
@@ -158,6 +166,14 @@
 	osw.burst_size = 3
 	//The bigger the ship, the tankier the shields....
 	AddComponent(/datum/component/overmap_shields, mass*600, mass*600, mass*15)
+
+/obj/structure/overmap/nanotrasen/solgov/ai/boarding_frigate //boarder testbed
+	ai_flags =  AI_FLAG_BOARDER
+	ai_can_launch_fighters = FALSE
+	ai_fighter_type = list()
+	speed_limit = 4 //So we have at least a chance of getting within boarding range.
+	missiles = 0
+	torpedoes = 0
 
 /obj/structure/overmap/nanotrasen/solgov/proc/apply_medium_ai_weapons()
 	new /datum/overmap_ship_weapon/burst_phaser(src, FALSE)
@@ -201,3 +217,6 @@
 
 /obj/structure/overmap/nanotrasen/solgov/ai/apply_weapons()
 	apply_medium_ai_weapons()
+
+/obj/structure/overmap/nanotrasen/solgov/ai/boarding_frigate/apply_weapons()
+	AddComponent(/datum/component/overmap_shields, mass*600, mass*600, mass*15)
