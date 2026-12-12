@@ -244,7 +244,7 @@
 	supply_types = list(/obj/structure/overmap/nanotrasen/solgov/carrier/ai)
 	alignment = "solgov"
 	hide_movements = TRUE //They're "friendly" alright....
-	faction_id = FACTION_ID_NT
+	faction_id = FACTION_ID_SOLGOV
 	taunts = list("You are encroaching on our airspace, prepare to be destroyed", "You have entered SolGov secure airspace. Prepare to be destroyed", "You are in violation of the SolGov non-aggression agreement. Leave this airspace immediately.")
 	size = FLEET_DIFFICULTY_EASY
 	greetings = list("Allied vessel. You will be scanned for compliance with the peacekeeper act in 30 seconds. We thank you for your compliance.")
