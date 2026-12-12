@@ -80,6 +80,7 @@
 	ai_controlled = TRUE
 	ai_flags = AI_FLAG_DESTROYER
 	combat_dice_type = /datum/combat_dice/destroyer
+	faction = "solgov"
 	shots_left = 10000 //Issa laser.
 	supply_pod_type = /obj/structure/closet/supplypod/solgov
 	torpedoes = 10
@@ -171,7 +172,6 @@
 	ai_can_launch_fighters = FALSE
 	ai_fighter_type = list()
 	speed_limit = 4 //So we have at least a chance of getting within boarding range.
-	possible_interior_maps = list(/datum/map_template/boarding/boarding_frigate)
 	missiles = 0
 	torpedoes = 0
 

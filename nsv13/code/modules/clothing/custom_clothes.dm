@@ -859,10 +859,11 @@
 	slot_flags = ITEM_SLOT_BELT
 	attack_verb = list("whipped", "lashed", "disciplined")
 	max_integrity = 300
-//	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
+	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS|HEAD
+	clothing_flags = STOPSPRESSUREDAMAGE
 	var/obj/item/stock_parts/cell/cell = null
 	var/max_charges = 5
-	var/recharge_delay = 20 SECONDS
+	var/recharge_delay = 15 SECONDS
 	var/recharge_rate = 1 SECONDS
 	var/shield_icon = "shield-body"
 

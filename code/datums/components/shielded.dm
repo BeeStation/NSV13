@@ -75,6 +75,7 @@
 		var/obj/item/clothing/belt/shielded/item_parent = parent
 		if(item_parent.cell && item_parent.cell.use(2000))
 			recharge()
+			item_parent.clothing_flags = STOPSPRESSUREDAMAGE
 			return
 		else
 			return
@@ -155,7 +156,9 @@
 	owner.visible_message("<span class='danger'>[owner]'s shields deflect [attack_text] in a shower of sparks!<span>")
 	if(current_charges <= 0)
 		owner.visible_message("<span class='warning'>[owner]'s shield overloads!</span>")
-
+		if(istype(parent, /obj/item/clothing/belt/shielded))
+			var/obj/item/clothing/belt/shielded/item_parent = parent
+			item_parent.clothing_flags = null
 /datum/component/shielded/proc/check_recharge_item(datum/source, obj/item/item, mob/living/user)
 	SIGNAL_HANDLER
 
