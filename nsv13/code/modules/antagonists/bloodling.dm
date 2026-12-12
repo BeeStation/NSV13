@@ -10,7 +10,7 @@
 	icon_living = "evo1"
 	icon_dead = "deadling"
 	icon_state = "evo1"
-	pass_flags = PASSTABLE | PASSMOB | PASSDOOR
+	pass_flags = PASSTABLE | PASSMOB | PASSDOORS
 	mob_size = MOB_SIZE_TINY
 	density = FALSE
 	hud_type = /datum/hud/bloodling
@@ -492,7 +492,7 @@ Infestation! If given a human, it makes them a changeling thrall. If given any o
 
 /datum/action/bloodling/hide/Grant(mob/living/M)
 	. = ..()
-	M.pass_flags = PASSTABLE | PASSMOB | PASSDOOR //Tiny boi!
+	M.pass_flags = PASSTABLE | PASSMOB | PASSDOORS //Tiny boi!
 	M.mob_size = MOB_SIZE_TINY
 	M.ventcrawler = TRUE
 
