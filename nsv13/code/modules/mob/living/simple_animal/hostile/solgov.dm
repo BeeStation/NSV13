@@ -52,8 +52,8 @@
 	icon_state = "solgov_marine"
 	icon_living = "solgov_marine"
 	unsuitable_atmos_damage = 0
-	maxHealth = 250
-	health = 250
-	rapid = 3
+	maxHealth = 200
+	health = 200
+	rapid = 2
 
 
