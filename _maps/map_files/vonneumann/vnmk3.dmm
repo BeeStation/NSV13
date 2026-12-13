@@ -139,6 +139,11 @@
 	},
 /turf/open/floor/carpet/ship,
 /area/hallway/upper/primary/starboard)
+"aev" = (
+/obj/structure/disposalpipe/segment,
+/obj/structure/extinguisher_cabinet/west,
+/turf/open/floor/carpet/ship/purple_carpet,
+/area/crew_quarters/heads/hor)
 "afI" = (
 /obj/structure/reagent_dispensers/beerkeg,
 /turf/open/floor/plating,
@@ -2102,6 +2107,10 @@
 	name = "Science Fax Machine"
 	},
 /obj/structure/table/glass/plasma,
+/obj/machinery/light_switch/north{
+	pixel_y = -24;
+	pixel_x = 11
+	},
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/science/lab)
 "bug" = (
@@ -4097,14 +4106,6 @@
 /turf/open/floor/engine,
 /area/ai_monitored/turret_protected/ai_upload)
 "cOL" = (
-/obj/machinery/door/airlock/ship/command/glass{
-	name = "Research Director Office";
-	req_one_access_txt = "30"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/crew_quarters/heads/hor)
@@ -5536,7 +5537,6 @@
 /turf/open/floor/carpet/ship/red_carpet,
 /area/crew_quarters/heads/hos)
 "dNg" = (
-/obj/machinery/rnd/server,
 /obj/machinery/atmospherics/pipe/manifold/general/hidden,
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -5869,6 +5869,12 @@
 	},
 /turf/open/floor/carpet/ship,
 /area/hallway/primary/starboard)
+"dWK" = (
+/obj/machinery/computer/mecha{
+	dir = 8
+	},
+/turf/open/floor/carpet/ship/purple_carpet,
+/area/crew_quarters/heads/hor)
 "dXu" = (
 /obj/effect/spawner/lootdrop/trap,
 /turf/open/floor/monofloor{
@@ -6253,6 +6259,13 @@
 /obj/machinery/vending/wardrobe/bar_wardrobe,
 /turf/open/floor/wood,
 /area/crew_quarters/kitchen)
+"erT" = (
+/obj/machinery/rnd/server,
+/obj/structure/cable{
+	icon_state = "2-8"
+	},
+/turf/open/floor/circuit/telecomms,
+/area/science/xenobiology)
 "esn" = (
 /obj/structure/fluff/paper/stack,
 /obj/structure/fluff/paper/corner{
@@ -7370,8 +7383,17 @@
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/engine/storage_shared)
 "fiT" = (
-/turf/closed/wall/r_wall/ship,
-/area/science/lab)
+/obj/structure/disposalpipe/segment,
+/obj/machinery/door/airlock/ship/command/glass{
+	name = "Research Director Office";
+	req_one_access_txt = "30"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
+/turf/open/floor/carpet/ship/purple_carpet,
+/area/crew_quarters/heads/hor)
 "fjc" = (
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
@@ -12596,10 +12618,9 @@
 /turf/open/floor/circuit,
 /area/bridge/cic)
 "iOx" = (
-/obj/structure/displaycase/labcage,
 /obj/item/radio/intercom/directional/east,
-/turf/open/floor/carpet/ship/purple_carpet,
-/area/crew_quarters/heads/hor)
+/turf/closed/wall/r_wall/ship,
+/area/science/xenobiology)
 "iOA" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -15288,15 +15309,18 @@
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/engine/engineering)
 "kGS" = (
-/obj/effect/spawner/structure/window/plasma/reinforced,
-/obj/structure/cable{
-	icon_state = "0-4"
-	},
 /obj/machinery/atmospherics/pipe/simple/general/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating,
-/area/crew_quarters/heads/hor)
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/rnd/server,
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/turf/open/floor/circuit/telecomms,
+/area/science/xenobiology)
 "kGZ" = (
 /obj/structure/reagent_dispensers/cooking_oil,
 /turf/open/floor/plating,
@@ -19474,7 +19498,6 @@
 	dir = 8;
 	id = "garbage"
 	},
-/obj/machinery/recycler,
 /turf/open/floor/plating,
 /area/maintenance/port/aft)
 "nSO" = (
@@ -22013,7 +22036,7 @@
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science/robotics)
 "pIU" = (
-/obj/structure/extinguisher_cabinet/east,
+/obj/structure/displaycase/labcage,
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/crew_quarters/heads/hor)
 "pIY" = (
@@ -24539,7 +24562,6 @@
 /turf/open/floor/vault,
 /area/ai_monitored/nuke_storage)
 "rKk" = (
-/obj/machinery/rnd/server,
 /obj/machinery/atmospherics/pipe/simple/general/hidden{
 	dir = 6
 	},
@@ -25149,6 +25171,16 @@
 /obj/item/banner/solgov,
 /turf/open/floor/circuit,
 /area/hallway/nsv/deck1/frame1/central)
+"spu" = (
+/obj/effect/spawner/structure/window/plasma/reinforced,
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/general/hidden{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/science/xenobiology)
 "spw" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
@@ -26629,7 +26661,12 @@
 	dir = 4;
 	id = "garbage"
 	},
-/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	layer = 4.1
+	},
+/obj/machinery/recycler{
+	layer = 4
+	},
 /turf/open/floor/plating,
 /area/maintenance/port/aft)
 "toj" = (
@@ -29937,9 +29974,6 @@
 /turf/open/floor/plasteel,
 /area/cargo/lobby)
 "vOx" = (
-/obj/machinery/computer/mecha{
-	dir = 4
-	},
 /obj/machinery/power/apc/auto_name/west,
 /obj/structure/cable{
 	icon_state = "0-4";
@@ -30820,7 +30854,9 @@
 /turf/open/floor/durasteel/techfloor_grid,
 /area/science)
 "wxL" = (
-/obj/machinery/modular_computer/console/preset/research,
+/obj/machinery/modular_computer/console/preset/research{
+	dir = 8
+	},
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/crew_quarters/heads/hor)
 "wxW" = (
@@ -31781,8 +31817,8 @@
 	pixel_y = -5;
 	pixel_x = 19
 	},
-/turf/open/floor/carpet/ship/purple_carpet,
-/area/science/lab)
+/turf/closed/wall/r_wall/ship,
+/area/science/xenobiology)
 "xxU" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -47081,8 +47117,8 @@ qLi
 ezs
 vDg
 btT
-fiT
-fiT
+gIg
+gIg
 rDV
 gIg
 gIg
@@ -47283,8 +47319,8 @@ vlk
 xGA
 mEA
 wPk
-wPk
-wPk
+fiT
+aev
 cOL
 yeH
 jbi
@@ -47484,10 +47520,10 @@ hPt
 jFl
 jFl
 ogE
-jFl
 mxL
 gIg
-gIg
+dWK
+vrw
 wxL
 gRP
 uEK
@@ -47688,15 +47724,15 @@ wSU
 mLa
 kjg
 xxS
-bDg
-vrw
-shC
+lqH
+spu
+iOx
 oom
 jJJ
 wkj
 mOn
 pIU
-iOx
+shC
 bDg
 dSh
 dWn
@@ -47889,10 +47925,10 @@ upn
 gcm
 vIw
 gcm
-fiT
-gIg
+kbu
+erT
 kGS
-gIg
+kbu
 bDg
 bDg
 bDg
