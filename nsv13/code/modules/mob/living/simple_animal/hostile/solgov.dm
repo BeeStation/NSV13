@@ -1,5 +1,5 @@
 /mob/living/simple_animal/hostile/redshirt
-	name = "\improper Solar Goverment Security Officer"
+	name = "\improper Goverment of Sol Security Officer"
 	desc = "An officer part of Solgov's onboard security force, they seem rather unpleased to meet you."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "solgov"
@@ -46,9 +46,14 @@
 	summon_backup(60)
 	say("Boarders on Deck 2!")
 
-
-
-
-
+/mob/living/simple_animal/hostile/redshirt/rocksfall
+	name = "\improper Solgov Marine"
+	icon = 'nsv13/icons/mob/simple_human.dmi'
+	icon_state = "solgov_marine"
+	icon_living = "solgov_marine"
+	unsuitable_atmos_damage = 0
+	maxHealth = 250
+	health = 250
+	rapid = 3
 
 

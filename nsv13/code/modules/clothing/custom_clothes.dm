@@ -927,3 +927,24 @@
 
 #undef COLOUR_GOOD
 #undef COLOUR_BAD
+
+
+
+/obj/item/clothing/suit/space/hardsuit/swat/solgov
+	name = "\improper MK.V EVA Combat Suit"
+	desc = "An advanced Solgov EVA suit with advanced alloys making the suit deceptively light, while still maintaining impressive protection and less strain on the actuators.."
+	icon_state = "solgov_marine"
+	item_state = "swat2"
+	icon = 'nsv13/icons/obj/clothing/suits.dmi'
+	worn_icon = 'nsv13/icons/mob/suit.dmi'
+	worn_icon_state = "solgov_marine"
+	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/swat/solgov
+
+/obj/item/clothing/head/helmet/space/hardsuit/swat/solgov
+	name = "\improper MK.V EVA Combat Helmet"
+	icon = 'nsv13/icons/obj/clothing/hats.dmi'
+	icon_state = "solgov_marine"
+	item_state = "swat2helm"
+	desc = "A MK.V EVA Combat Helmet, head protection overengineered."
+	worn_icon = 'nsv13/icons/mob/head.dmi'
+	worn_icon_state = "solgov_marine"

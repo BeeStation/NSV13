@@ -9,7 +9,7 @@
 	max_mobs = 3
 	max_integrity = 1000
 	spawn_text = "walks out of the"
-	mob_types = list(/mob/living/simple_animal/hostile/redshirt)
+	mob_types = list(/mob/living/simple_animal/hostile/redshirt, /mob/living/simple_animal/hostile/redshirt/rocksfall)
 	density = TRUE
 	opacity = 1
 	move_resist=INFINITY // lol no
