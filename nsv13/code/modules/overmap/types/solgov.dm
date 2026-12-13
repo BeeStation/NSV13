@@ -80,7 +80,7 @@
 	ai_controlled = TRUE
 	ai_flags = AI_FLAG_DESTROYER
 	combat_dice_type = /datum/combat_dice/destroyer
-	faction = "solgov"
+//	faction = "solgov"
 	shots_left = 10000 //Issa laser.
 	supply_pod_type = /obj/structure/closet/supplypod/solgov
 	torpedoes = 10
@@ -220,3 +220,14 @@
 
 /obj/structure/overmap/nanotrasen/solgov/ai/boarding_frigate/apply_weapons()
 	AddComponent(/datum/component/overmap_shields, mass*600, mass*600, mass*15)
+
+
+/obj/structure/overmap/nanotrasen/solgov/try_board(obj/structure/overmap/ship)
+	if(overmap_dist(ship, src) > 8)
+		return FALSE
+	next_boarding_attempt = world.time + 5 MINUTES //We very rarely try to board.
+	if(next_boarding_time <= world.time)
+		next_boarding_time = world.time + 15 MINUTES
+		ship.spawn_boarders(null, "solgov")
+		return TRUE
+	return FALSE

@@ -13,9 +13,12 @@
 /turf/open/floor/carpet/ship/beige_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "aO" = (
-/turf/closed/indestructible/fakedoor{
-	name = "Aft Access"
+/obj/structure/spawner/turbolift{
+	icon = 'nsv13/goonstation/icons/airlocks.dmi';
+	icon_state = "maint2_locked";
+	dir = 4
 	},
+/turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "br" = (
 /mob/living/simple_animal/hostile/redshirt,
@@ -39,11 +42,11 @@
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "bY" = (
 /obj/effect/landmark/patrol_node{
-	next_id = list("destroyer_top");
-	name = "Atmos patrol node";
-	id = "destroyer_lower_bedrooms"
+	id = "medbay";
+	next_id = "hallfront";
+	previous_id = list("armory","hallintersection")
 	},
-/turf/open/floor/carpet/ship,
+/turf/open/floor/carpet/ship/blue,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "ca" = (
 /obj/machinery/door/airlock/vault/ship{
@@ -66,10 +69,11 @@
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "cm" = (
 /obj/effect/landmark/patrol_node{
-	id = "destroyer_cic";
-	next_id = "destroyer_bridge"
+	id = "hallturn";
+	previous_id = list("hallmid","hangar","engineering");
+	next_id = "hallintersection"
 	},
-/turf/open/floor/carpet/ship/blue,
+/turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "cn" = (
 /obj/structure/chair/fancy/shuttle{
@@ -118,6 +122,14 @@
 /obj/machinery/iv_drip,
 /turf/open/floor/carpet/ship/blue,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
+"dW" = (
+/obj/effect/landmark/patrol_node{
+	id = "gunnery";
+	next_id = "hallfront";
+	previous_id = "hallfront"
+	},
+/turf/open/floor/carpet/ship/beige_carpet,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
 "dZ" = (
 /turf/closed/indestructible/fakedoor{
 	name = "Maintenance tunnels";
@@ -138,6 +150,15 @@
 "ey" = (
 /obj/item/banner/solgov,
 /turf/open/floor/carpet/ship/red_carpet,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"eL" = (
+/obj/machinery/computer/ship/viewscreen,
+/obj/effect/landmark/patrol_node{
+	id = "hallend";
+	previous_id = "hallmid";
+	next_id = "hallmid"
+	},
+/turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "eP" = (
 /obj/machinery/power/smes,
@@ -337,8 +358,9 @@
 "jx" = (
 /obj/item/stack/cable_coil/cut/pink,
 /obj/effect/landmark/patrol_node{
-	id = "destroyer_aft";
-	next_id = "destroyer_lower_bedrooms"
+	id = "engineering";
+	next_id = "hallturn";
+	previous_id = "hallmid"
 	},
 /turf/open/floor/carpet/ship/orange_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
@@ -371,6 +393,14 @@
 /mob/living/carbon/human/ai_boarder/solgov/officer/armored,
 /turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
+"kp" = (
+/obj/effect/landmark/patrol_node{
+	id = "hallfront";
+	next_id = list("hallend","cryo","gunnery");
+	previous_id = list("hallintersection","sci2","medical")
+	},
+/turf/open/floor/carpet/ship,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
 "kz" = (
 /obj/machinery/replicator,
 /turf/closed/wall/ship,
@@ -381,10 +411,11 @@
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "kS" = (
 /obj/effect/landmark/patrol_node{
-	id = "destroyer_bridge";
-	next_id = "destroyer_aft"
+	id = "maint2";
+	previous_id = "hallmid";
+	next_id = "hallmid"
 	},
-/turf/open/floor/carpet/ship,
+/turf/open/floor/plating,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "kT" = (
 /obj/structure/sign/solgov_flag/right{
@@ -443,6 +474,10 @@
 	dir = 8
 	},
 /turf/open/floor/carpet/ship/purple_carpet,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"lZ" = (
+/obj/structure/spawner/turbolift,
+/turf/open/floor/plating,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "mi" = (
 /obj/structure/closet/cabinet,
@@ -527,12 +562,28 @@
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "pm" = (
-/mob/living/carbon/human/ai_boarder/solgov/armored{
-	icon = 'icons/mob/simple_human.dmi';
-	icon_state = "solgov";
+/obj/structure/spawner/turbolift{
+	icon = 'nsv13/goonstation/icons/airlocks.dmi';
+	icon_state = "maint2_locked";
 	dir = 1
 	},
 /turf/open/floor/carpet/ship,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"pN" = (
+/obj/structure/spawner/turbolift{
+	icon = 'nsv13/goonstation/icons/airlocks.dmi';
+	icon_state = "maint2_locked";
+	dir = 4
+	},
+/turf/open/floor/carpet/ship/orange_carpet,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"pU" = (
+/obj/effect/landmark/patrol_node{
+	id = "armory";
+	next_id = list("medbay","hallfront");
+	previous_id = "hallintersection"
+	},
+/turf/open/floor/carpet/ship/red_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "pV" = (
 /obj/item/stack/sheet/iron/five,
@@ -582,12 +633,8 @@
 /turf/open/floor/plating,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "rk" = (
-/turf/closed/indestructible/fakedoor{
-	name = "Turbolift";
-	icon = 'nsv13/goonstation/icons/airlocks.dmi';
-	icon_state = "com2_locked";
-	dir = 8
-	},
+/obj/structure/spawner/turbolift,
+/turf/open/floor/carpet/ship/blue,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "ru" = (
 /obj/machinery/light{
@@ -642,9 +689,12 @@
 /turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "sh" = (
-/obj/structure/foamedmetal,
-/mob/living/simple_animal/hostile/redshirt,
-/turf/open/space/basic,
+/obj/effect/landmark/patrol_node{
+	id = "sci1";
+	next_id = "sci2";
+	previous_id = "hallintersection"
+	},
+/turf/open/floor/carpet/ship/purple_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "sl" = (
 /obj/machinery/door/airlock/ship/medical{
@@ -668,6 +718,20 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
+"sO" = (
+/obj/effect/landmark/patrol_node{
+	id = "sealmaint"
+	},
+/turf/open/floor/plating,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"ta" = (
+/obj/effect/landmark/patrol_node{
+	id = "hallairlock";
+	previous_id = "hallmid2";
+	next_id = list("maint","hallend2")
+	},
+/turf/open/floor/carpet/ship,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
 "tb" = (
 /mob/living/simple_animal/hostile/redshirt,
 /turf/open/floor/carpet/ship/red_carpet,
@@ -677,6 +741,13 @@
 	icon = 'nsv13/goonstation/icons/medical2.dmi'
 	},
 /turf/open/floor/carpet/ship/blue,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"ts" = (
+/obj/structure/spawner/turbolift{
+	icon = 'nsv13/goonstation/icons/airlocks.dmi';
+	icon_state = "research2_locked"
+	},
+/turf/open/floor/carpet/ship/purple_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "tD" = (
 /obj/item/banner/solgov,
@@ -716,13 +787,11 @@
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "vG" = (
 /obj/effect/landmark/patrol_node{
-	id = "destroyer_muni";
-	next_id = "destroyer_cic"
+	id = "maint";
+	next_id = "hallend2";
+	previous_id = "hallend2"
 	},
-/obj/structure/chair/fancy/shuttle{
-	dir = 4
-	},
-/turf/open/floor/carpet/ship/beige_carpet,
+/turf/open/floor/plating,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "vK" = (
 /obj/structure/closet,
@@ -772,6 +841,14 @@
 /obj/structure/bed/pod,
 /obj/item/bedsheet/random,
 /turf/open/floor/carpet/ship/purple_carpet,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"wP" = (
+/obj/effect/landmark/patrol_node{
+	id = "hallintersection";
+	previous_id = "hallturn";
+	next_id = list("armory","hallmid2","medbay","sci1","sci2","hallfront")
+	},
+/turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "wZ" = (
 /turf/closed/indestructible/fakeglass,
@@ -894,6 +971,14 @@
 	},
 /mob/living/carbon/human/ai_boarder/solgov/officer,
 /turf/open/floor/carpet/ship/blue,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"Bd" = (
+/obj/effect/landmark/patrol_node{
+	id = "hallendtop";
+	previous_id = "hallairlock";
+	next_id = list("maint","hallend")
+	},
+/turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "Bg" = (
 /obj/structure/sign/solgov_flag/right{
@@ -1099,6 +1184,14 @@
 /obj/item/banner/solgov,
 /turf/open/floor/carpet/ship/purple_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
+"Ja" = (
+/obj/effect/landmark/patrol_node{
+	id = hallmid2;
+	next_id = "hallairlock";
+	previous_id = "hallintersection"
+	},
+/turf/open/floor/carpet/ship,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
 "Jb" = (
 /obj/machinery/light{
 	dir = 4
@@ -1112,6 +1205,13 @@
 /turf/open/floor/carpet/ship/blue,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "Jw" = (
+/turf/open/floor/plating,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"Jz" = (
+/obj/structure/spawner/turbolift{
+	icon = 'nsv13/goonstation/icons/airlocks.dmi';
+	icon_state = "maint2_locked"
+	},
 /turf/open/floor/plating,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "JA" = (
@@ -1186,6 +1286,14 @@
 	},
 /turf/open/floor/monotile/steel,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
+"LT" = (
+/obj/effect/landmark/patrol_node{
+	id = "hallmid";
+	previous_id = "hallend";
+	next_id = list("hallturn","maint2","hangar","engineering")
+	},
+/turf/open/floor/carpet/ship,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
 "LV" = (
 /obj/machinery/computer/ship/viewscreen,
 /obj/structure/chair/fancy/shuttle,
@@ -1229,6 +1337,9 @@
 "Nf" = (
 /obj/effect/turf_decal/solgov{
 	icon_state = "center-s"
+	},
+/obj/effect/landmark/patrol_node{
+	id = "bridge"
 	},
 /turf/open/floor/carpet/ship/blue,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
@@ -1288,7 +1399,8 @@
 /turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "PA" = (
-/turf/closed/indestructible/fakedoor,
+/obj/structure/spawner/turbolift,
+/turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "PF" = (
 /obj/structure/closet/cabinet,
@@ -1298,11 +1410,11 @@
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "PH" = (
 /obj/effect/landmark/patrol_node{
-	next_id = list("destroyer_muni");
-	name = "Atmos patrol node";
-	id = "destroyer_top"
+	id = "hangar";
+	previous_id = "hallmid";
+	next_id = "hallturn"
 	},
-/turf/open/floor/carpet/ship,
+/turf/open/floor/monotile/steel,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "PK" = (
 /obj/structure/chair/fancy/shuttle,
@@ -1346,6 +1458,13 @@
 "QL" = (
 /mob/living/simple_animal/hostile/redshirt,
 /turf/open/floor/carpet/ship,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"QM" = (
+/obj/effect/landmark/patrol_node{
+	id = "sci2";
+	previous_id = list("hallintersection","science1","hallfront")
+	},
+/turf/open/floor/carpet/ship/purple_carpet,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "QX" = (
 /obj/structure/table/glass,
@@ -1515,6 +1634,14 @@
 	icon = 'nsv13/goonstation/icons/security2.dmi'
 	},
 /turf/open/floor/carpet/ship/red_carpet,
+/area/ruin/powered/nsv13/boarding_interior/noteleport)
+"YM" = (
+/obj/effect/landmark/patrol_node{
+	id = "cryo";
+	next_id = "hallfront";
+	previous_id = "hallfront"
+	},
+/turf/open/floor/carpet/ship,
 /area/ruin/powered/nsv13/boarding_interior/noteleport)
 "Ze" = (
 /obj/machinery/computer/ship/dradis{
@@ -31604,7 +31731,7 @@ Fv
 qH
 Am
 vN
-aO
+PA
 Im
 oZ
 oZ
@@ -32151,8 +32278,8 @@ Im
 Im
 Im
 qH
-aO
-aO
+PA
+PA
 qH
 Im
 Im
@@ -32370,8 +32497,8 @@ wO
 IU
 cv
 qH
+Bd
 vN
-PH
 Zm
 Jw
 Jw
@@ -32384,7 +32511,7 @@ Jw
 Jw
 Jw
 Jw
-Jw
+vG
 Jw
 qH
 Im
@@ -32414,7 +32541,7 @@ qH
 qH
 qH
 qH
-zg
+lZ
 qH
 Vr
 rX
@@ -32663,7 +32790,7 @@ kF
 lA
 Fv
 qH
-fH
+eL
 vN
 qH
 ho
@@ -32919,7 +33046,7 @@ eU
 Tf
 iU
 qH
-bY
+vN
 vN
 qH
 Mo
@@ -34434,7 +34561,7 @@ Im
 dZ
 Jw
 Jw
-dZ
+Jz
 Im
 oZ
 oZ
@@ -35188,7 +35315,7 @@ qH
 qH
 mu
 vN
-qH
+pm
 Im
 oZ
 oZ
@@ -37489,7 +37616,7 @@ lA
 lA
 Fv
 qH
-vN
+Ox
 vN
 vN
 qH
@@ -37784,11 +37911,11 @@ Im
 Im
 qH
 Ix
-vN
+LT
 lT
 Jw
 Jw
-Jw
+kS
 gW
 Jw
 Jw
@@ -38036,7 +38163,7 @@ qH
 qH
 yz
 qH
-qH
+pN
 qH
 qH
 PK
@@ -39323,7 +39450,7 @@ GO
 vN
 nh
 lE
-lE
+PH
 qe
 lE
 lE
@@ -40312,8 +40439,8 @@ qH
 qH
 qH
 qH
-Ds
-Ds
+qH
+qH
 qH
 qH
 qH
@@ -40325,8 +40452,8 @@ qH
 qH
 qH
 qH
-Ds
-Ds
+qH
+qH
 qH
 zg
 qH
@@ -40562,7 +40689,7 @@ vN
 gM
 vN
 GO
-vN
+ta
 vN
 vN
 vN
@@ -40576,7 +40703,7 @@ vN
 vN
 GO
 vN
-vN
+Ja
 vN
 gM
 jS
@@ -40851,11 +40978,11 @@ vN
 vN
 vN
 vN
-vN
+wP
 vN
 GO
 vN
-vN
+cm
 vN
 qH
 qH
@@ -41072,6 +41199,30 @@ Vr
 qH
 qH
 zg
+aO
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+qH
+Ds
+Ds
+qH
+qH
+qH
+qH
+qH
+qH
+qH
 zg
 qH
 qH
@@ -41080,33 +41231,9 @@ qH
 qH
 qH
 qH
-Ds
-Ds
 qH
 qH
-qH
-qH
-qH
-Ds
-Ds
-qH
-qH
-qH
-qH
-Ds
-Ds
-qH
-zg
-qH
-qH
-qH
-qH
-qH
-qH
-qH
-qH
-qH
-QL
+vN
 vN
 qH
 qH
@@ -41841,7 +41968,7 @@ Im
 oZ
 oZ
 oZ
-sh
+oZ
 oZ
 oZ
 oZ
@@ -41879,7 +42006,7 @@ vN
 YI
 if
 Fd
-if
+pU
 if
 if
 Yl
@@ -42610,8 +42737,8 @@ Im
 oZ
 oZ
 oZ
-SE
-SE
+oZ
+oZ
 SE
 SE
 SE
@@ -42867,7 +42994,7 @@ Im
 oZ
 oZ
 oZ
-SE
+oZ
 SE
 SE
 SE
@@ -43123,7 +43250,7 @@ Im
 oZ
 oZ
 oZ
-SE
+oZ
 SE
 SE
 SE
@@ -43407,7 +43534,7 @@ oZ
 Im
 Qg
 lA
-lA
+sh
 lA
 sl
 vN
@@ -46477,16 +46604,16 @@ SE
 oZ
 oZ
 Im
-Qg
+ts
 lA
 lA
 IU
 qH
-pm
+vN
 vN
 qT
 sa
-cm
+Es
 Es
 Es
 wL
@@ -46991,7 +47118,7 @@ oZ
 Im
 qH
 zj
-lA
+QM
 lA
 sl
 vN
@@ -47255,7 +47382,7 @@ vN
 tg
 jf
 Es
-Es
+bY
 oQ
 sa
 qH
@@ -47986,7 +48113,7 @@ rX
 rX
 rX
 Eu
-Jw
+sO
 Jw
 rH
 qH
@@ -49038,15 +49165,15 @@ oZ
 oZ
 oZ
 Im
-Ds
+PA
 vN
 vN
 vN
-vN
+kp
 GO
 qH
 Hf
-fQ
+dW
 fQ
 fQ
 fQ
@@ -49304,7 +49431,7 @@ qH
 yI
 AB
 fQ
-vG
+AB
 fQ
 Vr
 Vr
@@ -50065,7 +50192,7 @@ Im
 qH
 Bg
 vN
-vN
+YM
 vN
 Rw
 fQ
@@ -50321,7 +50448,7 @@ Im
 qH
 vd
 vN
-kS
+vN
 vN
 qH
 LV
@@ -54152,7 +54279,7 @@ Vr
 Vr
 Vr
 rk
-rk
+Ds
 Vr
 Vr
 Vr
@@ -55170,7 +55297,7 @@ rX
 rX
 rX
 rX
-rX
+Vr
 Vr
 gP
 Es
@@ -55181,7 +55308,7 @@ Og
 Es
 Kx
 Vr
-rX
+Vr
 rX
 rX
 rX
@@ -55426,8 +55553,8 @@ rX
 rX
 rX
 rX
-rX
 DJ
+Vr
 Vr
 Ze
 ch
@@ -55436,8 +55563,8 @@ Qt
 kk
 Ze
 Vr
+Vr
 DJ
-rX
 rX
 rX
 rX

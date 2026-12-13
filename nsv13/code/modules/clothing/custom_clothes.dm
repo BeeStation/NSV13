@@ -846,6 +846,9 @@
 	icon_state = "maidapronsynd"
 	item_state = "maidapronsynd"
 
+#define COLOUR_GOOD "#5eabeb"
+#define COLOUR_BAD "#cb5858"
+
 /obj/item/clothing/belt/shielded
 	name = "Solgov Personal Shield belt"
 	desc = "An occult and illegal high tech belt that provides the wearer with a personal shield. Will rapidly recharge when not under fire."
@@ -863,13 +866,14 @@
 	clothing_flags = STOPSPRESSUREDAMAGE
 	var/obj/item/stock_parts/cell/cell = null
 	var/max_charges = 5
-	var/recharge_delay = 15 SECONDS
+	var/recharge_delay = 5 SECONDS
 	var/recharge_rate = 1 SECONDS
-	var/shield_icon = "shield-body"
+	var/shield_icon = "null"
 
 /obj/item/clothing/belt/shielded/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/shielded, max_charges = max_charges, recharge_start_delay = recharge_delay, charge_increment_delay = recharge_rate, shield_icon = shield_icon, shield_inhand = TRUE)
+	AddComponent(/datum/component/shielded, max_charges = max_charges, recharge_start_delay = recharge_delay, charge_increment_delay = recharge_rate, shield_icon = shield_icon, shield_inhand = TRUE, on_active_effects = CALLBACK(src, PROC_REF(add_shield_effects)), on_deactive_effects = CALLBACK(src, PROC_REF(remove_shield_effects)),  on_charges_changed = CALLBACK(src, PROC_REF(update_shield_health)))
+
 	if(!cell)
 		cell = new /obj/item/stock_parts/cell/high(src)
 
@@ -891,3 +895,35 @@
 			balloon_alert(user, "You remove the power cell.")
 	else
 		return ..()
+
+
+/obj/item/clothing/belt/shielded/proc/update_shield_health(mob/living/wearer, charges)
+	var/list/good = rgb2num(COLOUR_GOOD)
+	var/list/bad = rgb2num(COLOUR_BAD)
+	var/proportion = charges / max_charges
+	var/colour_first = rgb(proportion * good[1] + (1 - proportion) * bad[1], proportion * good[2] + (1 - proportion) * bad[2], proportion * good[3] + (1 - proportion) * bad[3], 70)
+	var/colour_second = rgb((proportion * good[1] + (1 - proportion) * bad[1]) * 0.8, (proportion * good[2] + (1 - proportion) * bad[2]) * 0.8, (proportion * good[3] + (1 - proportion) * bad[3]) * 0.8, 70)
+	wearer.add_filter("shield_filter", 10, outline_filter(2, colour_first))
+//	wearer.add_filter("shield_wibble", 11, ripple_filter(30, 10, 3, 1, 10, 10))
+	// Do the animation
+	wearer.transition_filter("shield_filter", 2 SECONDS, list(size = 2, color = colour_second), easing = SINE_EASING, loop = -1)
+	animate(time = 2 SECONDS, color = colour_first, easing = SINE_EASING, loop = -1)
+	if(cell.charge <= 0)
+		playsound(src, 'sound/machines/triple_beep.ogg', 70, TRUE)
+
+/obj/item/clothing/belt/shielded/proc/add_shield_effects(mob/living/wearer, current_charges)
+	update_shield_health(wearer, current_charges)
+
+/obj/item/clothing/belt/shielded/proc/remove_shield_effects(mob/living/wearer, current_charges)
+	wearer.remove_filter("shield_filter")
+//	wearer.remove_filter("shield_wibble")
+
+/obj/item/clothing/belt/shielded/examine(mob/user)
+	. = ..()
+	if(!cell)
+		. += "<span class='info'>The power cell is missing!</span>"
+	else
+		. += "The charge meter reads [round(cell.percent() )]%."
+
+#undef COLOUR_GOOD
+#undef COLOUR_BAD
