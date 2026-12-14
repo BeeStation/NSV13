@@ -133,6 +133,18 @@
 		smash(T)
 		return
 
+
+/obj/item/disk/design_disk/laser_lens
+	name = "SolGov Quantum Lens Manufacturing Technology Disk"
+	desc = "This disk is the property of SolGov, unlawful use of the data contained on this disk is prohibited."
+	icon_state = "datadisk2"
+	max_blueprints = 1
+
+/obj/item/disk/design_disk/overmap_shields/Initialize(mapload)
+	. = ..()
+	var/datum/design/laser_lens/A = new
+	blueprints[1] = A
+
 /obj/machinery/cooling/attackby(obj/item/W, mob/user, params)
 	if(W.tool_behaviour == TOOL_SCREWDRIVER)
 		W.play_tool_sound(src, 100)
