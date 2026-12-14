@@ -55,6 +55,7 @@
 	obj_integrity = 1200
 	var/freq_max = 10
 	var/thermal = 1
+	var/overdrive = 0
 
 /obj/machinery/ship_weapon/energy/get_ammo_list()
 	stack_trace("Attempting to get physical ammo of an energy weapon. Check your proc chains.")
@@ -106,7 +107,20 @@
 			toggle_active()
 		if("vent")
 			vent()
+		if("overdrive")
+			toggle_overdrive()
 	return
+
+/obj/machinery/ship_weapon/energy/proc/toggle_overdrive()
+	if(!maintainable)
+		return FALSE
+	else if(overdrive)
+		overdrive = 0
+		visible_message("<span class=info>Overdrive disabled, check lens integrity</span>")
+	else
+		overdrive = 1
+		visible_message("<span class=userdanger>Overdrive warning, check lens integrity</span>")
+		update()
 
 /obj/machinery/ship_weapon/energy/attack_hand(mob/user)
 	if(maint_state == MSTATE_UNBOLTED && !lockout && maintainable)
@@ -140,6 +154,7 @@
 	data["powerAlloc"] = power_modifier
 	data["maxPower"] = power_modifier_cap //Hard cap for now. Allow them to increase this via stock parts when??
 	data["active"] = active
+	data["overdrive"] = overdrive
 	return data
 
 /obj/machinery/ship_weapon/energy/update()
@@ -159,6 +174,13 @@
 		return FALSE
 	if(weapon_state == STATE_VENTING) //are we venting heat?)
 		return FALSE
+	var/obj/item/stock_parts/lens/unfortunatelens = locate() in component_parts
+	if(!unfortunatelens)
+		playsound(src, malfunction_sound, 100, 1)
+		for(var/mob/living/M in range(10, get_turf(src)))
+			shake_with_inertia(M, 2, 1)
+		visible_message("<span class=userdanger>Lens error detected in [src]! Firing sequence aborted!</span>") //perhaps additional flavour text of a non angry red kind?
+		return
 	if(freq <=10) //is the frequincy of the weapon high enough to fire?
 		for(var/mob/living/M in range(10, get_turf(src)))
 			shake_with_inertia(M, 2, 1)
@@ -184,12 +206,16 @@
 	return round(charge / charge_per_shot)
 
 /obj/machinery/ship_weapon/energy/beam/animate_projectile(atom/target)
-	var/obj/item/projectile/P = ..()
+	var/obj/item/projectile/projectile = ..()
 	if(!static_charge)
-		P.damage *= power_modifier
+		projectile.damage *= power_modifier
+	if(overdrive)
+		projectile.damage += 0.5 * projectile.damage
+		projectile.transform *= 10
 	if(thermal)
-		P.damage += P.damage *0.7 * heat/max_heat
-		P.transform *= 500*heat/max_heat
+		projectile.damage += projectile.damage *0.7 * heat/max_heat
+		projectile.transform *= 1000*heat/max_heat
+
 
 /obj/machinery/ship_weapon/energy/process()
 	process_heat()
@@ -249,6 +275,8 @@
 			. +=  "<span class='warning'>[src]'s thermal managment system is in overdrive.</span>"
 		if(weapon_state == STATE_OVERLOAD) //have we overheated?
 			. +=  "<span class='danger'>[src]'s thermal managment system is in failure recovery mode.</span>"
+	if(overdrive)
+		. +=  "<span class='danger'>[src]'s systems have been overcharged, boosting the quantum feedback.</span>"
 
 /obj/machinery/ship_weapon/energy/proc/vent() //! starsector esq venting that boosts heat dissipation in exchange for disabling your weapons. don't
 	if(!maintainable)
@@ -281,6 +309,9 @@
 			C.flash_act()
 		for(var/mob/living/carbon/C in orange(12, src))
 			to_chat(C, "<span class='danger'>Electricity arcs from the exposed firing mechanism.</span>")
+	if(overdrive)
+		var/obj/item/stock_parts/lens/unfortunatelens = locate() in component_parts
+		unfortunatelens?.take_damage(5)
 	..()
 
 
@@ -531,7 +562,7 @@
 			if(rand(1,0))
 				visible_message("<span class='danger'>you hear a horrible cracking noise coming from the complex machinery as [usr] disassembles it!</span>")
 				playsound(usr.loc, 'sound/effects/glass_step.ogg', 100, 1, extrarange = 30)
-				for(var/obj/item/stack/ore/bluespace_crystal/C in component_parts)
+				for(var/obj/item/stock_parts/lens/C in component_parts)
 					visible_message("<span class='danger'>[C] shatters!</span>")
 					C.Destroy()
 				.=..()

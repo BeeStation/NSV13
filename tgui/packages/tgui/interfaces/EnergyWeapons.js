@@ -56,6 +56,12 @@ export const EnergyWeapons = (props, context) => {
             icon="exclamation-triangle"
             color={"bad"}
             onClick={() => act('vent')} />
+          <Button
+            width="150px"
+            content="Overdrive Mode"
+            icon="exclamation-triangle"
+            color={data.overdrive && "bad"}
+            onClick={() => act('overdrive')} />
           Charge:
           <br />
           <ProgressBar

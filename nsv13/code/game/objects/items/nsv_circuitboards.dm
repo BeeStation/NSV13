@@ -460,7 +460,7 @@
 	req_components = list(
 		/obj/item/stock_parts/capacitor = 5,
 		/obj/item/stock_parts/cell = 5,
-		/obj/item/stack/ore/bluespace_crystal = 5)
+		/obj/item/stock_parts/lens)
 
 // Laser AMS
 /obj/item/circuitboard/machine/laser_ams
@@ -472,7 +472,7 @@
 		/obj/item/stock_parts/micro_laser = 5,
 		/obj/item/stock_parts/capacitor = 5,
 		/obj/item/stock_parts/cell = 5,
-		/obj/item/stack/ore/bluespace_crystal = 5)
+		/obj/item/stock_parts/lens)
 
 // Phase Cannon
 /obj/item/circuitboard/machine/phase_cannon
@@ -484,7 +484,7 @@
 		/obj/item/stock_parts/micro_laser = 5,
 		/obj/item/stock_parts/capacitor = 5,
 		/obj/item/stock_parts/cell = 5,
-		/obj/item/stack/ore/bluespace_crystal = 5)
+		/obj/item/stock_parts/lens)
 
 // Burst Phaser
 /obj/item/circuitboard/machine/burst_phaser
@@ -496,7 +496,7 @@
 		/obj/item/stock_parts/micro_laser = 3,
 		/obj/item/stock_parts/capacitor = 3,
 		/obj/item/stock_parts/cell = 3,
-		/obj/item/stack/ore/bluespace_crystal = 3)
+		/obj/item/stock_parts/lens)
 
 // Smelter and console
 /obj/item/circuitboard/machine/processing_unit

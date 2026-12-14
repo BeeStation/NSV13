@@ -103,6 +103,35 @@
 	icon_state = "matter_bin"  //todo
 	materials = list(/datum/material/bluespace=2000, /datum/material/copper=30000, /datum/material/iron=1000)
 	w_class = WEIGHT_CLASS_BULKY
+	max_integrity = 20
+
+/obj/item/stock_parts/lens
+	name = "Quantum Lens"
+	desc = "A fragile advanced quantum entangled lens assembly used in energy weapons."
+	icon = 'icons/obj/stock_parts.dmi'
+	icon_state = "ansible_crystal"  //todo
+	materials = list(/datum/material/bluespace=5000)
+	w_class = WEIGHT_CLASS_NORMAL
+
+
+/obj/item/stock_parts/lens/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
+	. = ..()
+	if(!.) //if the bottle wasn't caught
+		smash(hit_atom, throwingdatum?.thrower)
+
+/obj/item/stock_parts/lens/proc/smash(atom/target, mob/thrower)
+	if(QDELING(src) || !target)		//Invalid loc
+		return
+	playsound(src, "shatter", 70, 1)
+	qdel(src)
+	target.Bumped()
+
+/obj/item/stock_parts/lens/bullet_act(obj/item/projectile/P)
+	. = ..()
+	if(!(P.nodamage) && P.damage_type == BRUTE && !QDELETED(src))
+		var/atom/T = get_turf(src)
+		smash(T)
+		return
 
 /obj/machinery/cooling/attackby(obj/item/W, mob/user, params)
 	if(W.tool_behaviour == TOOL_SCREWDRIVER)
