@@ -113,7 +113,7 @@
 		combocount = length(combo_target)
 		for(combocount, align(user))
 			lockout=1
-	if(maint_state = MSTATE_CLOSED && lockout)
+	if(maint_state == MSTATE_CLOSED && lockout)
 		lockout = 0
 		ui_interact(user)
 	else
