@@ -4,7 +4,7 @@
 	icon = 'nsv13/icons/overmap/gui/overheat_gauge.dmi'
 	icon_state = "gauge"
 	screen_loc = "WEST:64,CENTER-1:15"
-//	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	var/filterprogress = 50
 //	var/image/progressbar
 	var/obj/effect/overlay/heat_progressbar/bar

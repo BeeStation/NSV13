@@ -113,6 +113,9 @@
 		combocount = length(combo_target)
 		for(combocount, align(user))
 			lockout=1
+	if(maint_state = MSTATE_CLOSED && lockout)
+		lockout = 0
+		ui_interact(user)
 	else
 		ui_interact(user)
 
@@ -237,7 +240,7 @@
 		return
 	. += "<span class='notice'>The Thermal Transceiver is currently at <b>[length(cooling)]0%</b> connection capacity.</span>"
 	if(thermal)
-		. += "span class='notice'>The quantum thermal lenses of this weapon allows the beam to absorb power from their own thermal mass </span>"
+		. += "<span class='notice'>The quantum thermal lenses of this weapon allows the beam to absorb power from their own thermal mass </span>"
 	if(in_range(user, src) || isobserver(user))
 		. += "<span class='notice'>The heatsink display reads <b>[(heat)]</b> out of <b>[(max_heat)]</b>.</span>"
 		if(maint_state != MSTATE_CLOSED)
@@ -450,6 +453,8 @@
 	for(var/option in options)
 		options[option] = image(icon = 'nsv13/icons/actions/engine_actions.dmi', icon_state = "[option]")
 	realign()
+	if(maintainable)
+		linked_overmap_ship_weapon.overheat_hud.updatehud()
 
 /obj/machinery/ship_weapon/energy/proc/realign() //! regenerates the alignment code
 	var/N=rand(3,8)
@@ -486,6 +491,7 @@
 
 /obj/machinery/ship_weapon/energy/multitool_act(mob/living/user, obj/item/multitool/I)
 	if(lockout)
+		. = ..()
 		return TRUE
 	if(!maintainable)
 		. = ..()	//still comedy
@@ -512,6 +518,7 @@
 					to_chat(user, "<span class='notice'>You finish aligning the lenses.</span>")
 					lockout = 0
 					return TRUE
+			lockout = 0
 	return ..()
 
 
