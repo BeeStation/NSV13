@@ -537,7 +537,7 @@ Proc to spool up a new Z-level for a player ship and assign it a treadmill.
 		var/message = "<span class='warning'>ATTENTION: [src]'s reactor is going supercritical. Destruction imminent.</span>"
 		OM?.tactical?.relay_sound(sound, message)
 		OM.enemies -= src //Stops AI from spamming ships that are already dead
-	if(length(linked_areas) && interior_mode == NO_INTERIOR) //Anything with a different interior mode is going to get its interior purged in a moment so nothing will happen.
+	if(length(linked_areas) && !boarding_interior) //Anything with a boarding interior is going to get its interior purged in a moment so nothing will happen.
 		overmap_explode(linked_areas.Copy())
 	if(role == MAIN_OVERMAP)
 		priority_announce("WARNING: ([rand(10,100)]) Attempts to establish DRADIS uplink with [station_name()] have failed. Unable to ascertain operational status. Presumed status: TERMINATED","Central Intelligence Unit", 'nsv13/sound/effects/ship/reactor/explode.ogg')
