@@ -57,9 +57,9 @@ SUBSYSTEM_DEF(overmap_mode)
 	///Have we already handed people the extended patrol achievement this round?
 	var/patrol_achievement_adv_granted = FALSE
 
-	///World.time of the last autorecall vote. Relevant for manual autorecall.
+	///World.time of the last autorecall vote. Relevant for manual extended mission recall.
 	var/last_autorecall_vote = 0
-	///World.time at which the strain of hullcrit on the main ship will pass enough for long-range recalls to work. Relevant for manual autorecall.
+	///World.time at which the strain of hullcrit on the main ship will pass enough for long-range recalls to work. Relevant for manual extended mission recall.
 	var/recall_hullcrit_strain_passed = 0
 
 /datum/controller/subsystem/overmap_mode/Initialize(start_timeofday)
@@ -232,17 +232,17 @@ SUBSYSTEM_DEF(overmap_mode)
 			mode.check_completion()
 			check_completion_timer += 10 MINUTES
 
-			if(CONFIG_GET(flag/omode_manual_autorecall) && round_extended && last_autorecall_vote + CONFIG_GET(number/omode_manual_autorecall_vote_interval) < world.time)
+			if(CONFIG_GET(flag/omode_manual_recall) && round_extended && last_autorecall_vote + CONFIG_GET(number/omode_manual_recall_vote_interval) < world.time)
 				var/obj/structure/overmap/main_ship = SSstar_system.find_main_overmap()
 				while(TRUE)
 					if(SSovermap_mode.already_ended || main_ship.ftl_drive?.lockout)
 						break
-					if(CONFIG_GET(flag/omode_manual_autorecall_crit_lockout))
+					if(CONFIG_GET(flag/omode_manual_recall_crit_lockout))
 						if(main_ship.structure_crit)
 							break
 						else if(world.time < SSovermap_mode.recall_hullcrit_strain_passed)
 							break
-					if(CONFIG_GET(flag/omode_manual_autorecall_hostile_lockout) && length(main_ship.current_system.enemies_in_system))
+					if(CONFIG_GET(flag/omode_manual_recall_hostile_lockout) && length(main_ship.current_system.enemies_in_system))
 						break
 					if(SSvote.mode)
 						break
@@ -277,7 +277,7 @@ SUBSYSTEM_DEF(overmap_mode)
 						else // I don't know what happened but let's go around again
 							objective_reminder_stacks = 0
 				else
-					if(!CONFIG_GET(flag/omode_manual_autorecall))
+					if(!CONFIG_GET(flag/omode_manual_recall))
 						var/datum/star_system/S = SSstar_system.return_system
 						switch(objective_reminder_stacks) //Less Stacks Here, Prevent The Post-Round Stalling
 							if(1)
@@ -294,7 +294,7 @@ SUBSYSTEM_DEF(overmap_mode)
 								priority_announce("Auto-recall to [S.name] activated, additional objective aborted.", "[mode.reminder_origin]")
 								mode.victory()
 					else
-						if(CONFIG_GET(flag/omode_manual_autorecall_threat_scaling))
+						if(CONFIG_GET(flag/omode_manual_recall_threat_scaling))
 							//Scales TE increasingly to encourage calling it quits /somewhen/, if the config is enabled. Stacks still reset by objective progress.
 							switch(objective_reminder_stacks)
 								if(1 to 3)
@@ -540,7 +540,7 @@ SUBSYSTEM_DEF(overmap_mode)
 				if(!living_mob.client)
 					continue
 				living_mob.client.give_award(achievement_type, living_mob)
-		if(!SSovermap_mode.round_extended || !CONFIG_GET(flag/omode_manual_autorecall) || CONFIG_GET(flag/omode_manual_autorecall_trigger_on_extended_mission_completion)) //During an extended round, with manual recall, do not turn off reminder timer.
+		if(!SSovermap_mode.round_extended || !CONFIG_GET(flag/omode_manual_recall) || CONFIG_GET(flag/omode_manual_recall_trigger_on_extended_mission_completion)) //During an extended round, with manual recall, do not turn off reminder timer.
 			victory()
 
 /datum/overmap_gamemode/proc/victory()

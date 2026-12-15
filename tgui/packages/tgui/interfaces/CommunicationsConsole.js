@@ -752,7 +752,7 @@ const PageObjectives = (props, context) => {
                 disabled={data.ship_recall_requestable !== "OKAY"}
                 tooltip={(
                   data.ship_recall_requestable !== "OKAY" ? (
-                    "Cannot initiate recall request. Reason: " + data.ship_recall_requestable
+                    "Cannot initiate recall request. Reason: " + data.ship_recall_requestable + (data.recall_lockout_timer !== 0 ? " " + data.recall_lockout_timer + "s" : "")
                   ) : (
                     "Ship recall request available."
                   )
