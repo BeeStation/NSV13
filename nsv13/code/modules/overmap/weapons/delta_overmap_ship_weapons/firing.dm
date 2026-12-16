@@ -42,7 +42,7 @@
 			continue
 		if(ammo_filter && !check_valid_physical_ammo(firing_weapon))
 			continue
-		var/this_burst = min(burst_size, get_ammo(firing_weapon))
+		var/this_burst = min(burst_size, firing_weapon.get_ammo())
 		if(fire_count == burst_size)
 			firing_weapon.fire(target, this_burst)
 		else //Create illusion of consistent burst.
