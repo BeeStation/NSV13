@@ -313,13 +313,16 @@
 			to_chat(C, "<span class='danger'>Electricity arcs from the exposed firing mechanism.</span>")
 	if(overdrive)
 		var/obj/item/stock_parts/lens/unfortunatelens = locate() in component_parts
-		unfortunatelens.take_damage(5)
-		if(unfortunatelens.obj_integrity <= 0)
-			visible_message("<span class='danger'>you hear a horrible cracking noise coming from the complex machinery as the lens assembly shatters under the strain!</span>")
-			playsound(usr.loc, 'sound/effects/glass_step.ogg', 100, 1, extrarange = 30)
-			visible_message("<span class='danger'>[unfortunatelens] shatters!</span>")
-			component_parts -= unfortunatelens
-			QDEL_NULL(unfortunatelens)
+		if(unfortunatelens)
+			unfortunatelens.take_damage(5)
+			if(unfortunatelens.obj_integrity <= 0)
+				visible_message("<span class='danger'>you hear a horrible cracking noise coming from the complex machinery as the lens assembly shatters under the strain!</span>")
+				playsound(usr.loc, 'sound/effects/glass_step.ogg', 100, 1, extrarange = 30)
+				visible_message("<span class='danger'>[unfortunatelens] shatters!</span>")
+				component_parts -= unfortunatelens
+				QDEL_NULL(unfortunatelens)
+		else
+			return
 	..()
 
 
