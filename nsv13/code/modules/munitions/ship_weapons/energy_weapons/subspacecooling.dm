@@ -10,6 +10,8 @@
 	var/obj/machinery/ship_weapon/energy/parent
 	var/on = FALSE
 	density = TRUE
+	max_integrity = 200
+	integrity_failure = 50
 
 /obj/machinery/cooling/cooler
 	name = "subspace cooling unit"
@@ -95,6 +97,31 @@
 	icon_state = "storage"
 	circuit = /obj/item/circuitboard/machine/cooling/storage
 
+/obj/machinery/cooling/loader
+	name = "High energy Fusebox"
+	desc = "temp"
+	circuit = /obj/item/circuitboard/machine/cooling/loader
+	var/obj/item/ship_weapon/ammunition/fuse/fuse
+
+
+/obj/machinery/cooling/loader/MouseDrop_T(atom/movable/held, mob/user)
+	if(istype(held, /obj/item/ship_weapon/ammunition/fuse))
+		var/obj/item/ship_weapon/ammunition/fuse/heldfuse = held
+		if(fuse)
+			balloon_alert(user, "[src] already has a fuse.")
+		else
+/*			if(heldfuse.maxcharge < hitcost)
+				balloon_alert(user, "[src] requires a higher capacity power cell.")
+				return*/
+			if(!user.transferItemToLoc(held, src))
+				return
+			fuse = heldfuse
+			balloon_alert(user, "You insert the fuse.")
+			update_icon()
+	else
+		balloon_alert(user, "You need to use a fuse.")
+		return ..()
+
 
 /obj/item/stock_parts/heatsink
 	name = "heatsink"
@@ -103,7 +130,7 @@
 	icon_state = "matter_bin"  //todo
 	materials = list(/datum/material/bluespace=2000, /datum/material/copper=30000, /datum/material/iron=1000)
 	w_class = WEIGHT_CLASS_BULKY
-	max_integrity = 20
+
 
 /obj/item/stock_parts/lens
 	name = "Quantum Lens"
@@ -112,7 +139,7 @@
 	icon_state = "ansible_crystal"  //todo
 	materials = list(/datum/material/bluespace=5000)
 	w_class = WEIGHT_CLASS_NORMAL
-
+	max_integrity = 20
 
 /obj/item/stock_parts/lens/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
@@ -140,10 +167,26 @@
 	icon_state = "datadisk2"
 	max_blueprints = 1
 
-/obj/item/disk/design_disk/overmap_shields/Initialize(mapload)
+/obj/item/disk/design_disk/laser_lens/Initialize(mapload)
 	. = ..()
 	var/datum/design/laser_lens/A = new
 	blueprints[1] = A
+
+/obj/item/ship_weapon/ammunition/fuse
+	name = "fuse assembly"
+	desc = "temp"
+	icon = 'icons/obj/stock_parts.dmi'
+	icon_state = "matter_bin"
+
+/obj/machinery/cooling/obj_break(damage_flag)
+	.=..()
+	if(!(machine_stat & BROKEN))
+		set_machine_stat(machine_stat | BROKEN)
+		SEND_SIGNAL(src, COMSIG_MACHINERY_BROKEN, damage_flag)
+		update_icon()
+		return TRUE
+
+
 
 /obj/machinery/cooling/attackby(obj/item/W, mob/user, params)
 	if(W.tool_behaviour == TOOL_SCREWDRIVER)

@@ -285,6 +285,8 @@
 	if(heat > max_heat*0.25)
 		weapon_state = STATE_VENTING
 		ventnumber = max_heat*0.25
+		playsound(src, 'sound/effects/turbolift/turbolift-close.ogg', 100, 1)
+		playsound(src, overheat_sound, 100, 1)
 	else
 		ventnumber = max_heat
 		weapon_state = STATE_VENTING
@@ -312,6 +314,14 @@
 	if(overdrive)
 		var/obj/item/stock_parts/lens/unfortunatelens = locate() in component_parts
 		unfortunatelens?.take_damage(5)
+		if(unfortunatelens?.obj_integrity <= 0)
+			visible_message("<span class='danger'>you hear a horrible cracking noise coming from the complex machinery as the lens assembly shatters under the strain!</span>")
+			playsound(usr.loc, 'sound/effects/glass_step.ogg', 100, 1, extrarange = 30)
+			visible_message("<span class='danger'>[unfortunatelens] shatters!</span>")
+			component_parts -= unfortunatelens
+			qdel(unfortunatelens)
+			unfortunatelens = null
+
 	..()
 
 
@@ -320,17 +330,17 @@
 /obj/machinery/ship_weapon/energy/proc/process_heat()//! heat management. don't push your weapons too hard. actual heat generation is in _ship_weapons.dm
 	if(!maintainable)
 		return
-	cooling_amount = 0
 	if(heat>0)
 		linked_overmap_ship_weapon.overheat_hud.updatehud()
 //	linked_overmap_ship_weapon.overheat_hud.set_offset((100-(((max_heat-heat)/(max_heat)) *100)))
 	if(!linked_overmap_ship_weapon)
 		return
-	for(var/obj/machinery/cooling/cooler/C in cooling)
-		if(!(C.machine_stat & (BROKEN|NOPOWER|MAINT)))
-			cooling_amount++
+	if(weapon_state != STATE_VENTING)
+		cooling_amount = 0
+		for(var/obj/machinery/cooling/cooler/C in cooling)
+			if(!(C.machine_stat & (BROKEN|NOPOWER|MAINT)))
+				cooling_amount++
 	storage_amount = 0
-
 	for(var/obj/machinery/cooling/storage/C in cooling)
 		if(!(C.machine_stat & (BROKEN|NOPOWER|MAINT)))
 			storage_amount++
@@ -349,8 +359,7 @@
 		if(STATE_VENTING)
 			if(heat <= ventnumber)
 				weapon_state = STATE_NOTHING
-				return
-			heat = max(heat-(cooling_amount*(heat_rate+(0.25*heat_rate))),0)
+			heat = max(heat-(cooling_amount*(heat_rate+(0.5*heat_rate))),0)
 			return
 	if(heat >= max_heat)
 		overload()
@@ -380,6 +389,22 @@
 */
 
 /obj/machinery/ship_weapon/energy/proc/overload() //! this is the second worst thing that can happen with an energy weapon - triggers when you go over max_heat, and both dumps hot water vapor into the room and wipes your freq and alignment stats. you really don't want to do this
+	var/obj/machinery/cooling/loader/fusebox = locate() in cooling
+	if(fusebox?.fuse)
+		qdel(fusebox.fuse)
+		explosion(get_turf(fusebox), 0, 0, 1, 8, flame_range = 6, smoke = TRUE)
+		if("[initial(icon_state)]_overheat" in icon_state_list)
+			icon_state = "[initial(icon_state)]_overheat"
+		else
+			icon_state = "overheat"
+		playsound(src, malfunction_sound, 100, 1)
+		playsound(src, overheat_sound, 100, 1)
+		do_sparks(4, FALSE, src)
+		weapon_state = STATE_OVERLOAD
+		say("WARNING! Critical heat density, emergency venting and shutdown initiated!")
+		heat = max_heat
+		charge = 0
+		return
 	if("[initial(icon_state)]_overheat" in icon_state_list)
 		icon_state = "[initial(icon_state)]_overheat"
 	else
@@ -484,8 +509,8 @@
 	for(var/option in options)
 		options[option] = image(icon = 'nsv13/icons/actions/engine_actions.dmi', icon_state = "[option]")
 	realign()
-	if(maintainable)
-		linked_overmap_ship_weapon.overheat_hud.updatehud()
+//	if(maintainable)
+//		linked_overmap_ship_weapon.overheat_hud.updatehud()
 
 /obj/machinery/ship_weapon/energy/proc/realign() //! regenerates the alignment code
 	var/N=rand(3,8)
@@ -555,16 +580,18 @@
 
 
 /obj/machinery/ship_weapon/energy/default_deconstruction_crowbar(obj/item/I, ignore_panel)
-	if(freq < 100| alignment < 100 )
+	var/obj/item/stock_parts/lens/unfortunatelens = locate() in component_parts
+	if((freq < 100| alignment < 100) && unfortunatelens)
 		var/confirm = alert("The weapon is not in a good state for deconstruction. if you take it apart now, the fragile quantum bluespace lenses may shatter \
 						 Are you sure this is a good idea?", "Deconstruct [src]", "Yes", "No")
 		if(confirm == "Yes")
-			if(rand(1,0))
+			if(prob(50))
 				visible_message("<span class='danger'>you hear a horrible cracking noise coming from the complex machinery as [usr] disassembles it!</span>")
 				playsound(usr.loc, 'sound/effects/glass_step.ogg', 100, 1, extrarange = 30)
-				for(var/obj/item/stock_parts/lens/C in component_parts)
-					visible_message("<span class='danger'>[C] shatters!</span>")
-					C.Destroy()
+				visible_message("<span class='danger'>[unfortunatelens] shatters!</span>")
+				component_parts -= unfortunatelens
+				qdel(unfortunatelens)
+				unfortunatelens = null
 				.=..()
 			else
 				visible_message("<span class='notice'>[usr] manage to remove the delicate lenses before removing the main assembly!</span>")
