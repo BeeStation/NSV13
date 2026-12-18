@@ -205,7 +205,7 @@
 /obj/machinery/ship_weapon/energy/get_ammo()
 	return round(charge / charge_per_shot)
 
-/obj/machinery/ship_weapon/energy/beam/animate_projectile(atom/target)
+/obj/machinery/ship_weapon/energy/animate_projectile(atom/target)
 	var/obj/item/projectile/projectile = ..()
 	if(!static_charge)
 		projectile.damage *= power_modifier
@@ -213,7 +213,7 @@
 		projectile.damage += 0.5 * projectile.damage
 		projectile.transform *= 10
 	if(thermal)
-		projectile.damage += projectile.damage *0.7 * heat/max_heat
+		projectile.damage += projectile.damage * 0.7 * heat/max_heat
 		projectile.transform *= 1000*heat/max_heat
 
 
@@ -391,7 +391,7 @@
 
 /obj/machinery/ship_weapon/energy/proc/overload() //! this is the second worst thing that can happen with an energy weapon - triggers when you go over max_heat, and both dumps hot water vapor into the room and wipes your freq and alignment stats. you really don't want to do this
 	var/obj/machinery/cooling/loader/fusebox = locate() in cooling
-	if(fusebox?.fuse)
+	if(fusebox?.fuse & fusebox?.fuse?.state == 2)
 		qdel(fusebox.fuse)
 		explosion(get_turf(fusebox), 0, 0, 1, 8, flame_range = 6, smoke = TRUE)
 		if("[initial(icon_state)]_overheat" in icon_state_list)

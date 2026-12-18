@@ -691,6 +691,8 @@ Misc projectile types, effects, think of this as the special FX file.
 	flag = "overmap_medium"
 	relay_projectile_type = /obj/item/projectile/beam/laser/phaser/relayed
 
+
+
 /obj/item/projectile/beam/laser/phaser/relayed
 	projectile_piercing = PASSGLASS|PASSGRILLE|PASSTABLE
 	flag = "laser"

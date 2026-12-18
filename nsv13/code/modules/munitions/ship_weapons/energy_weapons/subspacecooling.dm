@@ -177,6 +177,32 @@
 	desc = "temp"
 	icon = 'icons/obj/stock_parts.dmi'
 	icon_state = "matter_bin"
+	density = TRUE
+	climbable = TRUE //No shenanigans
+	w_class = WEIGHT_CLASS_GIGANTIC
+	move_resist = MOVE_FORCE_EXTREMELY_STRONG
+	interaction_flags_item = 0 // -INTERACT_ITEM_ATTACK_HAND_PICKUP
+	var/state = 0
+	var/obj/item/stack/sheet/fusemat = null
+	var/obj/item/stack/sheet/glass/glass = null
+
+
+/obj/item/ship_weapon/ammunition/fuse/attackby(obj/item/held, mob/user, params)
+	add_fingerprint(user)
+	if(istype(held, /obj/item/stack/sheet/glass))
+		var/obj/item/stack/sheet/glass/pane = held
+		if(state == 0)
+			to_chat(user, "<span class='notice'>You start adding [held] to [src]...</span>")
+			if(!do_after(user, 2 SECONDS, target=src))
+				return
+			to_chat(user, "<span class='notice'>You add [held] to [src].</span>")
+			glass = held
+			state = 1
+			update_icon()
+			held.forceMove(src)
+		return TRUE
+
+
 
 /obj/machinery/cooling/obj_break(damage_flag)
 	.=..()
