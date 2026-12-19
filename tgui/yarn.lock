@@ -2589,6 +2589,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/trusted-types@npm:^2.0.7":
+  version: 2.0.7
+  resolution: "@types/trusted-types@npm:2.0.7"
+  checksum: 8e4202766a65877efcf5d5a41b7dd458480b36195e580a3b1085ad21e948bc417d55d6f8af1fd2a7ad008015d4117d5fdfe432731157da3c68678487174e4ba3
+  languageName: node
+  linkType: hard
+
 "@types/webpack-env@npm:^1.18.0":
   version: 1.18.0
   resolution: "@types/webpack-env@npm:1.18.0"
@@ -4411,10 +4418,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:^3.0.1":
-  version: 3.0.1
-  resolution: "dompurify@npm:3.0.1"
-  checksum: 19447e6d96415a8ad3a67bc9c76ffe671eb31cf7c1e0a538cbe5037c8b8b03afe144d64cf96c6e0f7fe63b83721a33b5b913394d20a85e96550e42e31f7c086b
+"dompurify@npm:^3.5.0":
+  version: 3.5.0
+  resolution: "dompurify@npm:3.5.0"
+  dependencies:
+    "@types/trusted-types": ^2.0.7
+  dependenciesMeta:
+    "@types/trusted-types":
+      optional: true
+  checksum: 9478584bd7b9bfb8cb3784d290043cc5212d7726683cd105d128626140685d365020c4f6dce0756771bc1b763f66cc410f34a0259191780c9d471eaa0127f919
   languageName: node
   linkType: hard
 
@@ -9840,7 +9852,7 @@ __metadata:
   resolution: "tgui-panel@workspace:packages/tgui-panel"
   dependencies:
     common: "workspace:*"
-    dompurify: ^3.0.1
+    dompurify: ^3.5.0
     inferno: ^8.0.6
     tgui: "workspace:*"
     tgui-dev-server: "workspace:*"
@@ -9864,7 +9876,7 @@ __metadata:
   resolution: "tgui-say@workspace:packages/tgui-say"
   dependencies:
     common: "workspace:*"
-    dompurify: ^3.0.1
+    dompurify: ^3.5.0
     inferno: ^8.0.6
     tgui: "workspace:*"
     tgui-dev-server: "workspace:*"
@@ -9927,7 +9939,7 @@ __metadata:
     common: "workspace:*"
     csstype: ^3.1.1
     dateformat: ^5.0.3
-    dompurify: ^3.0.1
+    dompurify: ^3.5.0
     inferno: ^8.0.6
     inferno-vnode-flags: ^8.0.6
     js-yaml: ^4.3.2
