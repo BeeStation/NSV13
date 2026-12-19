@@ -460,7 +460,7 @@
 	req_components = list(
 		/obj/item/stock_parts/capacitor = 5,
 		/obj/item/stock_parts/cell = 5,
-		/obj/item/stack/ore/bluespace_crystal = 5)
+		/obj/item/stock_parts/lens = 1)
 
 // Laser AMS
 /obj/item/circuitboard/machine/laser_ams
@@ -472,7 +472,7 @@
 		/obj/item/stock_parts/micro_laser = 5,
 		/obj/item/stock_parts/capacitor = 5,
 		/obj/item/stock_parts/cell = 5,
-		/obj/item/stack/ore/bluespace_crystal = 5)
+		/obj/item/stock_parts/lens = 1)
 
 // Phase Cannon
 /obj/item/circuitboard/machine/phase_cannon
@@ -484,7 +484,7 @@
 		/obj/item/stock_parts/micro_laser = 5,
 		/obj/item/stock_parts/capacitor = 5,
 		/obj/item/stock_parts/cell = 5,
-		/obj/item/stack/ore/bluespace_crystal = 5)
+		/obj/item/stock_parts/lens = 1)
 
 // Burst Phaser
 /obj/item/circuitboard/machine/burst_phaser
@@ -496,7 +496,7 @@
 		/obj/item/stock_parts/micro_laser = 3,
 		/obj/item/stock_parts/capacitor = 3,
 		/obj/item/stock_parts/cell = 3,
-		/obj/item/stack/ore/bluespace_crystal = 3)
+		/obj/item/stock_parts/lens = 1)
 
 // Smelter and console
 /obj/item/circuitboard/machine/processing_unit
@@ -540,3 +540,37 @@
 	icon_state = "science"
 	build_path = /obj/machinery/navbeacon
 	req_components = list()
+
+//energy weapon cooling
+/obj/item/circuitboard/machine/cooling
+	name = "subspace cooling unit circuit board"
+	materials = list(/datum/material/glass=1000, /datum/material/gold=500)
+	build_path = /obj/machinery/cooling/cooler
+	req_components = list(
+		/obj/item/stack/cable_coil = 15,
+		/obj/item/stock_parts/matter_bin = 1,
+		/obj/item/stock_parts/capacitor = 2,
+		/obj/item/stock_parts/micro_laser =2,
+		/obj/item/stock_parts/heatsink = 1)
+
+
+/obj/item/circuitboard/machine/cooling/storage
+	name = "subspace heatsink unit circuit board"
+	materials = list(/datum/material/glass=1000, /datum/material/gold=500)
+	build_path = /obj/machinery/cooling/storage
+	req_components = list(
+		/obj/item/stack/cable_coil = 15,
+		/obj/item/stock_parts/matter_bin = 2,
+		/obj/item/stock_parts/capacitor = 2,
+		/obj/item/stock_parts/micro_laser = 2,
+		/obj/item/stock_parts/heatsink = 1)
+
+/obj/item/circuitboard/machine/cooling/loader
+	name = "heavy fuse unit circuit board"
+	materials = list(/datum/material/glass=1000, /datum/material/gold=500)
+	build_path = /obj/machinery/cooling/cooler
+	req_components = list(
+		/obj/item/stack/cable_coil = 15,
+		/obj/item/stock_parts/matter_bin = 2,
+		/obj/item/stock_parts/capacitor = 4,
+		/obj/item/stock_parts/heatsink = 2)
