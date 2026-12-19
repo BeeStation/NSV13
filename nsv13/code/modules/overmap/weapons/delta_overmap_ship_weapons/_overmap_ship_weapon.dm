@@ -151,6 +151,9 @@ Any flags related to this should start with OSW.
 	if(controller_count != 0)
 		stack_trace("Ship weapon deleting with nonstandard controller count ([controller_count]). This points to codeside issues.")
 
+	weapons.Cut()
+	weapons = null
+
 	return ..()
 
 /**
