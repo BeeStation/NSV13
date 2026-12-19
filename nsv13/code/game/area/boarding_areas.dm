@@ -31,3 +31,10 @@
 	name = "Boarding Interior Map (Requires Power)"
 	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	has_gravity = STANDARD_GRAVITY
+
+/area/ruin/powered/nsv13/boarding_interior/noteleport
+	name = "Boarding Interior Map(No Teleportation)"
+	teleport_restriction = TELEPORT_ALLOW_NONE
+	clockwork_warp_allowed = FALSE // Can servants warp into this area from Reebe?
+	clockwork_warp_fail = "A hum of techological power lingers at the edges of your senses, unspoken threat gathering, attempting to teleport here would be a very bad idea."
+	ambient_buzz = 'nsv13/sound/ambience/bridge.ogg'

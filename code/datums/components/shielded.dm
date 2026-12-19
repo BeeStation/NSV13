@@ -25,8 +25,18 @@
 	COOLDOWN_DECLARE(charge_add_cd)
 	/// A callback for the sparks/message that play when a charge is used, see [/datum/component/shielded/proc/default_run_hit_callback]
 	var/datum/callback/on_hit_effects
+	/// Callback for when the health of the shield changes
+	/// Parameters: mob/living/user, current_charges
+	var/datum/callback/on_charges_changed
+	/// Invoked when the mob equips the shield or the shield regenerates
+	/// Parameters: mob/living/user, current_charges
+	var/datum/callback/on_active_effects
+	/// Invoked when the mob unequips the shield or the shield fails
+	/// Parameters: mob/living/user, current_charges
+	var/datum/callback/on_deactive_effects
 
-/datum/component/shielded/Initialize(max_charges = 3, recharge_start_delay = 20 SECONDS, charge_increment_delay = 1 SECONDS, shield_icon_file = 'icons/effects/effects.dmi', shield_icon = "shield-old", shield_inhand = FALSE, run_hit_callback)
+
+/datum/component/shielded/Initialize(max_charges = 3, recharge_start_delay = 20 SECONDS, charge_increment_delay = 1 SECONDS, shield_icon_file = 'icons/effects/effects.dmi', shield_icon = "shield-old", shield_inhand = FALSE, run_hit_callback, on_active_effects, on_deactive_effects, on_charges_changed)
 	if(!isitem(parent) || max_charges <= 0)
 		return COMPONENT_INCOMPATIBLE
 
@@ -37,6 +47,9 @@
 	src.shield_icon = shield_icon
 	src.shield_inhand = shield_inhand
 	src.on_hit_effects = run_hit_callback || CALLBACK(src, PROC_REF(default_run_hit_callback))
+	src.on_active_effects = on_active_effects
+	src.on_deactive_effects = on_deactive_effects
+	src.on_charges_changed = on_charges_changed
 
 	current_charges = max_charges
 	if(recharge_start_delay)
@@ -45,9 +58,11 @@
 /datum/component/shielded/Destroy(force, silent)
 	if(wearer)
 		shield_icon = "broken"
+		on_deactive_effects?.Invoke(wearer, current_charges)
 		UnregisterSignal(wearer, COMSIG_ATOM_UPDATE_OVERLAYS)
 		wearer.update_icon()
 		wearer = null
+
 	QDEL_NULL(on_hit_effects)
 	return ..()
 
@@ -71,10 +86,24 @@
 	if(!COOLDOWN_FINISHED(src, charge_add_cd))
 		return
 
+	if(istype(parent, /obj/item/clothing/belt/shielded))		//NSV13 addition start - adds a new powered personal shield belt that requires a cell to work
+		var/obj/item/clothing/belt/shielded/item_parent = parent
+		if(item_parent.cell && item_parent.cell.use(2000))
+			recharge()
+			item_parent.clothing_flags = STOPSPRESSUREDAMAGE
+			return
+		else
+			return
+	recharge()
+
+
+/datum/component/shielded/proc/recharge()		//NSV13 addition end
 	var/obj/item/item_parent = parent
 	COOLDOWN_START(src, charge_add_cd, charge_increment_delay)
 	current_charges++
+	on_charges_changed?.Invoke(wearer, current_charges)
 	if(wearer && current_charges == 1)
+		on_active_effects?.Invoke(wearer, current_charges)
 		wearer.update_icon()
 	playsound(item_parent, 'sound/magic/charge.ogg', 50, TRUE)
 	if(current_charges == max_charges)
@@ -92,6 +121,7 @@
 	RegisterSignal(wearer, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_update_overlays))
 	RegisterSignal(wearer, COMSIG_PARENT_QDELETING, PROC_REF(lost_wearer))
 	if(current_charges)
+		on_active_effects?.Invoke(user, current_charges)
 		wearer.update_icon()
 
 /// Either we've been dropped or our wearer has been QDEL'd. Either way, they're no longer our problem
@@ -100,6 +130,7 @@
 
 	if(wearer)
 		UnregisterSignal(wearer, list(COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_PARENT_QDELETING))
+		on_deactive_effects?.Invoke(wearer, current_charges)
 		wearer.update_icon()
 		wearer = null
 
@@ -122,6 +153,7 @@
 		return
 	. = COMPONENT_HIT_REACTION_BLOCK
 	current_charges = max(current_charges - 1, 0)
+	on_charges_changed?.Invoke(wearer, current_charges)
 
 	INVOKE_ASYNC(src, PROC_REF(actually_run_hit_callback), owner, attack_text, current_charges)
 
@@ -144,7 +176,10 @@
 	owner.visible_message("<span class='danger'>[owner]'s shields deflect [attack_text] in a shower of sparks!<span>")
 	if(current_charges <= 0)
 		owner.visible_message("<span class='warning'>[owner]'s shield overloads!</span>")
-
+		on_deactive_effects?.Invoke(owner, current_charges)
+		if(istype(parent, /obj/item/clothing/belt/shielded))
+			var/obj/item/clothing/belt/shielded/item_parent = parent
+			item_parent.clothing_flags = null
 /datum/component/shielded/proc/check_recharge_item(datum/source, obj/item/item, mob/living/user)
 	SIGNAL_HANDLER
 
