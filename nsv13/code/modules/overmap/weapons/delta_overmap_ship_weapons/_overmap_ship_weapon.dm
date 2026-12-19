@@ -144,7 +144,7 @@ Any flags related to this should start with OSW.
 	if(linked_overmap)
 		unlink_weapon()
 
-	if(length(weapons))
+	if(length(weapons["all"]))
 		unlink_all_physical_weapons(TRUE)
 
 	//Safety scream
