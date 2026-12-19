@@ -144,12 +144,15 @@ Any flags related to this should start with OSW.
 	if(linked_overmap)
 		unlink_weapon()
 
-	if(length(weapons))
+	if(length(weapons["all"]))
 		unlink_all_physical_weapons(TRUE)
 
 	//Safety scream
 	if(controller_count != 0)
 		stack_trace("Ship weapon deleting with nonstandard controller count ([controller_count]). This points to codeside issues.")
+
+	weapons.Cut()
+	weapons = null
 
 	return ..()
 
