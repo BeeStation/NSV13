@@ -102,6 +102,11 @@
 		ui.open()
 		ui.set_autoupdate(TRUE)
 
+/obj/structure/munitions_trolley/ui_state(mob/user)
+	if(issilicon(user))
+		return GLOB.physical_state
+	return ..()
+
 /obj/structure/munitions_trolley/ui_act(action, params, datum/tgui/ui)
 	if(..())
 		return
@@ -150,3 +155,7 @@
 			if(allowed[AM.type])
 				AM.pixel_y = count*5
 				count--
+
+//Override.
+/obj/structure/munitions_trolley/attack_robot(mob/user)
+	ui_interact(user)
