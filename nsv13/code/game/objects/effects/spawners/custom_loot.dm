@@ -109,3 +109,38 @@
 		/obj/structure/fighter_frame = 1
 		)
 	lootcount = 1
+
+/obj/effect/spawner/lootdrop/solgov
+	name = "solgov tech loot"
+	lootcount = 1
+	loot = list(
+		/obj/item/circuitboard/machine/burst_phaser = 4,
+		/obj/item/circuitboard/machine/phase_cannon = 1,
+		/obj/item/circuitboard/machine/laser_ams = 2,
+		/obj/effect/spawner/bundle/laserpdc = 2,
+		/obj/item/clothing/belt/shielded = 4,
+		/obj/item/disk/design_disk/overmap_shields = 0.5,
+		/obj/item/gun/energy/minigun = 1.5,
+		/obj/item/fighter_component/armour_plating/tier6 = 1,
+		/obj/item/fighter_component/primary/laser = 1,
+		/obj/item/gun/energy/e_gun/nuclear = 5,
+		/obj/item/gun/energy/e_gun/mini/heads = 5,
+		/obj/item/gun/energy/e_gun/stun = 6
+		)
+
+
+/obj/effect/spawner/lootdrop/shields
+	name = "shield parts loot"
+	lootcount = 1
+	loot = list(
+		/obj/item/shield_component/capacitor = 4,
+		/obj/item/shield_component/fan = 2,
+		/obj/item/shield_component/interface = 1,
+		/obj/item/shield_component/modulator = 4
+		)
+
+/obj/effect/spawner/bundle/laserpdc
+	name = "laser pdc parts spawner"
+	items = list(
+		/obj/item/circuitboard/computer/laser_pd,
+		/obj/item/circuitboard/machine/laser_pd)

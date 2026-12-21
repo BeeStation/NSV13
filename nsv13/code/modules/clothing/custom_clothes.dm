@@ -845,3 +845,106 @@
 	icon = 'nsv13/icons/mob/accessories.dmi'
 	icon_state = "maidapronsynd"
 	item_state = "maidapronsynd"
+
+#define COLOUR_GOOD "#5eabeb"
+#define COLOUR_BAD "#cb5858"
+
+/obj/item/clothing/belt/shielded
+	name = "Solgov Personal Shield belt"
+	desc = "An occult and illegal high tech belt that provides the wearer with a personal shield. Will rapidly recharge when not under fire."
+	icon = 'icons/obj/clothing/belts.dmi'
+	icon_state = "bustinbelt"
+	resistance_flags = FIRE_PROOF
+	item_state = "utility"
+	worn_icon_state = "utility"
+	lefthand_file = 'icons/mob/inhands/equipment/belt_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/equipment/belt_righthand.dmi'
+	slot_flags = ITEM_SLOT_BELT
+	attack_verb = list("whipped", "lashed", "disciplined")
+	max_integrity = 300
+	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS|HEAD
+	clothing_flags = STOPSPRESSUREDAMAGE
+	var/obj/item/stock_parts/cell/cell = null
+	var/max_charges = 5
+	var/recharge_delay = 5 SECONDS
+	var/recharge_rate = 1 SECONDS
+	var/shield_icon = "null"
+
+/obj/item/clothing/belt/shielded/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/shielded, max_charges = max_charges, recharge_start_delay = recharge_delay, charge_increment_delay = recharge_rate, shield_icon = shield_icon, shield_inhand = TRUE, on_active_effects = CALLBACK(src, PROC_REF(add_shield_effects)), on_deactive_effects = CALLBACK(src, PROC_REF(remove_shield_effects)),  on_charges_changed = CALLBACK(src, PROC_REF(update_shield_health)))
+
+	if(!cell)
+		cell = new /obj/item/stock_parts/cell/high(src)
+
+/obj/item/clothing/belt/shielded/attackby(obj/item/item, mob/user, params)
+	if(istype(item, /obj/item/stock_parts/cell))
+		if(cell)
+			balloon_alert(user, "[src] already has a cell.")
+		else
+			if(!user.transferItemToLoc(item, src))
+				return
+			cell = item
+			balloon_alert(user, "You insert the power cell.")
+
+	else if(item.tool_behaviour == TOOL_SCREWDRIVER)
+		if(cell)
+			cell.update_icon()
+			cell.forceMove(get_turf(src))
+			cell = null
+			balloon_alert(user, "You remove the power cell.")
+	else
+		return ..()
+
+
+/obj/item/clothing/belt/shielded/proc/update_shield_health(mob/living/wearer, charges)
+	var/list/good = rgb2num(COLOUR_GOOD)
+	var/list/bad = rgb2num(COLOUR_BAD)
+	var/proportion = charges / max_charges
+	var/colour_first = rgb(proportion * good[1] + (1 - proportion) * bad[1], proportion * good[2] + (1 - proportion) * bad[2], proportion * good[3] + (1 - proportion) * bad[3], 70)
+	var/colour_second = rgb((proportion * good[1] + (1 - proportion) * bad[1]) * 0.8, (proportion * good[2] + (1 - proportion) * bad[2]) * 0.8, (proportion * good[3] + (1 - proportion) * bad[3]) * 0.8, 70)
+	wearer.add_filter("shield_filter", 10, outline_filter(2, colour_first))
+//	wearer.add_filter("shield_wibble", 11, ripple_filter(30, 10, 3, 1, 10, 10))
+	// Do the animation
+	wearer.transition_filter("shield_filter", 2 SECONDS, list(size = 2, color = colour_second), easing = SINE_EASING, loop = -1)
+	animate(time = 2 SECONDS, color = colour_first, easing = SINE_EASING, loop = -1)
+	if(cell.charge <= 0)
+		playsound(src, 'sound/machines/triple_beep.ogg', 70, TRUE)
+
+/obj/item/clothing/belt/shielded/proc/add_shield_effects(mob/living/wearer, current_charges)
+	update_shield_health(wearer, current_charges)
+
+/obj/item/clothing/belt/shielded/proc/remove_shield_effects(mob/living/wearer, current_charges)
+	wearer.remove_filter("shield_filter")
+//	wearer.remove_filter("shield_wibble")
+
+/obj/item/clothing/belt/shielded/examine(mob/user)
+	. = ..()
+	if(!cell)
+		. += "<span class='info'>The power cell is missing!</span>"
+	else
+		. += "The charge meter reads [round(cell.percent() )]%."
+
+#undef COLOUR_GOOD
+#undef COLOUR_BAD
+
+
+
+/obj/item/clothing/suit/space/hardsuit/swat/solgov
+	name = "\improper MK.V EVA Combat Suit"
+	desc = "An advanced Solgov EVA suit with advanced alloys making the suit deceptively light, while still maintaining impressive protection and less strain on the actuators.."
+	icon_state = "solgov_marine"
+	item_state = "swat2"
+	icon = 'nsv13/icons/obj/clothing/suits.dmi'
+	worn_icon = 'nsv13/icons/mob/suit.dmi'
+	worn_icon_state = "solgov_marine"
+	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/swat/solgov
+
+/obj/item/clothing/head/helmet/space/hardsuit/swat/solgov
+	name = "\improper MK.V EVA Combat Helmet"
+	icon = 'nsv13/icons/obj/clothing/hats.dmi'
+	icon_state = "solgov_marine"
+	item_state = "swat2helm"
+	desc = "A MK.V EVA Combat Helmet, head protection overengineered."
+	worn_icon = 'nsv13/icons/mob/head.dmi'
+	worn_icon_state = "solgov_marine"
