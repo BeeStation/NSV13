@@ -32,14 +32,18 @@
 	cinematic_sound(sound('sound/effects/explosion_distant.ogg'))
 	special()
 
+///This proc sequentially creates explosions in all non-space areas of an overmap. Will empty the list it is passed, use with caution.
 /proc/overmap_explode(list/areas)
 	set waitfor = FALSE	//Lets not freeze the game ending and ship del
 	if(!areas)
 		return
 	for(var/area/AR in areas)
+		if(istype(AR, /area/space)) //Okay we've had enough years of random explosion shockwaves.
+			continue
 		var/turf/T = pick(get_area_turfs(AR))
 		explosion(T,7,0,0, ignorecap = TRUE)
 		sleep(3 SECONDS)
+	areas.Cut()
 
 /obj/structure/overmap/proc/decimate_area()
 	if(!linked_areas.len)
