@@ -58,3 +58,16 @@
 	category = list("Experimental Technology");
 	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING | DEPARTMENTAL_FLAG_SCIENCE;
 }
+
+
+/datum/design/laser_lens
+{
+	name = "Quantum Lens";
+	desc = "A component required for building and maintaining energy weapons.";
+	id = "laser_lens";
+	build_type = PROTOLATHE;
+	materials = list(/datum/material/bluespace=5000);
+	build_path = /obj/item/stock_parts/lens;
+	category = list("Experimental Technology");
+	departmental_flags = DEPARTMENTAL_FLAG_MUNITIONS;
+}
