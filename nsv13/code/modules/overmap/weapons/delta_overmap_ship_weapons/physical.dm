@@ -55,7 +55,7 @@ If you intend to make use of that quirk (by handling non-machinery), override th
  * Unlinks all linked physical weapons from this weapon datum. Called mostly by destroy.
  */
 /datum/overmap_ship_weapon/proc/unlink_all_physical_weapons(bypass_delete_on_last_weapon = FALSE)
-	for(var/obj/machinery/ship_weapon/weapon in weapons)
+	for(var/obj/machinery/ship_weapon/weapon as anything in weapons["all"])
 		unlink_physical_weapon(weapon, bypass_delete_on_last_weapon)
 
 /**
