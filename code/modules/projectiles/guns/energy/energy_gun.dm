@@ -169,3 +169,6 @@
 				add_overlay("[icon_state]_fail_1")
 			if(151 to INFINITY)
 				add_overlay("[icon_state]_fail_2")
+
+/obj/item/gun/energy/e_gun/nuclear/pin //NSV13
+	pin = /obj/item/firing_pin
